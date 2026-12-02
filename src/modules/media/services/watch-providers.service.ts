@@ -1,6 +1,11 @@
 import { invokeFunction } from '@/services/supabase/functions'
 import type { MediaType } from '../types'
 
+/** País exibido no app. Os demais países ficam apenas no cache. */
+export const DISPLAY_REGION = 'PT'
+/** Só serviços de assinatura ou gratuitos entram na exibição e nos filtros. */
+export const STREAMING_ACCESS = ['sub', 'free']
+
 /** Uma fonte de streaming de uma obra em um país, como guardada pela função watch-providers. */
 export interface WatchProvider {
   region: string

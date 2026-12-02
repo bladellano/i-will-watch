@@ -1,12 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { fetchWatchProviders, type WatchProvider } from '../services/watch-providers.service'
+import { DISPLAY_REGION, fetchWatchProviders, STREAMING_ACCESS, type WatchProvider } from '../services/watch-providers.service'
 import type { MediaType } from '../types'
-
-/** País mostrado no card. Os dados dos demais países ficam no cache da função. */
-const DISPLAY_REGION = 'PT'
-/** Só serviços de assinatura ou gratuitos, para manter a linha discreta. */
-const STREAMING_ACCESS = ['sub', 'free']
 
 const props = defineProps<{ tmdbId: number; mediaType: MediaType }>()
 

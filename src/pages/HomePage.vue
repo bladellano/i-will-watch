@@ -8,6 +8,7 @@ import CollapseToggle from '@/components/ui/CollapseToggle.vue'
 import CommunityTimeline from '@/modules/timeline/components/CommunityTimeline.vue'
 import RecentAdditionsWidget from '@/modules/activity/components/RecentAdditionsWidget.vue'
 import RecentMembersWidget from '@/modules/members/components/RecentMembersWidget.vue'
+import CollectionSearch from '@/modules/search/components/CollectionSearch.vue'
 import ListFormDialog from '@/modules/lists/components/ListFormDialog.vue'
 import ListActionsMenu from '@/modules/lists/components/ListActionsMenu.vue'
 import ListPosterStack from '@/modules/lists/components/ListPosterStack.vue'
@@ -83,6 +84,7 @@ async function onConfirmDelete() {
 
 <template>
   <AppLayout>
+    <CollectionSearch />
     <section
       aria-labelledby="lists-title"
       class="rounded-2xl border border-indigo-500/60 bg-slate-900/50 p-4 shadow-[0_0_0_1px_rgba(99,102,241,0.15)] sm:p-6"
