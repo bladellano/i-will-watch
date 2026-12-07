@@ -22,7 +22,7 @@ onMounted(async () => {
   await profile.load(id, true)
   name.value = profile.name ?? ''
   try {
-    await Promise.all([profile.loadShareLists(id), profile.loadShareActivity(id)])
+    await Promise.all([profile.loadShareLists(id), profile.loadShareActivity(id), profile.loadNotifyCommunity(id)])
   } catch (e) {
     sharingFeedback.value = { type: 'error', text: e instanceof Error ? e.message : 'Erro inesperado.' }
   }
@@ -41,6 +41,27 @@ async function onSubmit() {
     feedback.value = { type: 'error', text: e instanceof Error ? e.message : 'Erro inesperado.' }
   } finally {
     saving.value = false
+  }
+}
+
+async function onToggleNotify(event: Event) {
+  const id = auth.user?.id
+  if (!id) return
+  const input = event.target as HTMLInputElement
+  const next = input.checked
+  sharingSaving.value = true
+  sharingFeedback.value = null
+  try {
+    await profile.saveNotifyCommunity(id, next)
+    sharingFeedback.value = {
+      type: 'success',
+      text: next ? 'Você voltará a receber avisos por e-mail.' : 'Você não receberá mais avisos por e-mail.',
+    }
+  } catch (e) {
+    input.checked = !next
+    sharingFeedback.value = { type: 'error', text: e instanceof Error ? e.message : 'Erro inesperado.' }
+  } finally {
+    sharingSaving.value = false
   }
 }
 
@@ -163,6 +184,22 @@ async function onToggleSharing(event: Event) {
           Mostrar minha atividade na comunidade
           <span class="block text-xs text-slate-400">
             Suas observações publicadas e suas curtidas aparecem na timeline da home. Ao desligar, tudo some para os outros membros, sem apagar nada.
+          </span>
+        </span>
+      </label>
+      <label class="mt-4 flex items-start gap-3 text-sm text-slate-300">
+        <input
+          type="checkbox"
+          role="switch"
+          class="mt-1 size-4 accent-indigo-500"
+          :checked="profile.notifyCommunity"
+          :disabled="sharingSaving"
+          @change="onToggleNotify"
+        />
+        <span>
+          Receber avisos por e-mail da comunidade
+          <span class="block text-xs text-slate-400">
+            Um e-mail quando outro membro criar uma lista ou adicionar uma obra, no máximo um a cada 15 minutos por membro.
           </span>
         </span>
       </label>

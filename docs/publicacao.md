@@ -134,6 +134,18 @@ Regras e limites:
 - Nunca coloque `MAIL_ADMIN_SECRET` em variáveis `VITE_` nem no código.
 - Antes de enviar tipos novos a todos, use a simulação e envie primeiro a um e-mail de teste.
 
+### 3.5 Aviso a todos quando alguém cria uma lista ou adiciona uma obra (opcional, desligado)
+
+Reaproveita o SMTP, o `APP_URL` e o `NOTIFY_WEBHOOK_SECRET` já configurados. Só avisa se quem registrou compartilha as listas, no máximo um aviso a cada 15 minutos por membro, e quem desligou `notify_community_activity` no perfil não recebe.
+
+1. `npx supabase functions deploy notify-community-activity` e `npx supabase db push`
+2. No **SQL Editor** (use o mesmo valor de `NOTIFY_WEBHOOK_SECRET`):
+   ```sql
+   select vault.create_secret('https://SEU_PROJETO.supabase.co/functions/v1/notify-community-activity', 'notify_activity_url');
+   select vault.create_secret('o-mesmo-segredo-da-secao-3-2', 'notify_activity_secret');
+   ```
+Para desligar: apague os dois segredos do Vault. Diagnóstico: `select * from net._http_response order by created desc limit 5;`.
+
 ## 4. Verificação pós-publicação
 
 1. Abra a URL em HTTPS, cadastre-se (ou entre) e confirme o e-mail.

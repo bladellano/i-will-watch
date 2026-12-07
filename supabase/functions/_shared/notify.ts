@@ -7,13 +7,13 @@ export interface NewUserEvent {
   confirmed_at: string | null
 }
 
-const escapeHtml = (text: string) =>
+export const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 
 /** Remove quebras de linha para impedir injeção de cabeçalhos no assunto do e-mail. */
-const oneLine = (text: string) => text.replace(/[\r\n]+/g, ' ').trim()
+export const oneLine = (text: string) => text.replace(/[\r\n]+/g, ' ').trim()
 
-const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}…` : text)
+export const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}…` : text)
 
 /** Valida o corpo recebido do banco; devolve null se estiver incompleto. */
 export function parseNewUserEvent(body: unknown): NewUserEvent | null {

@@ -4,7 +4,9 @@ import {
   fetchProfileAvatar,
   fetchProfileName,
   fetchShareActivity,
+  fetchNotifyCommunity,
   fetchShareLists,
+  updateNotifyCommunity,
   updateProfileName,
   updateShareActivity,
   updateShareLists,
@@ -21,6 +23,8 @@ export const useProfileStore = defineStore('profile', () => {
   const shareLists = ref(true)
   /** Se os comentários e curtidas do membro aparecem na timeline da comunidade. Padrão ligado, como no banco. */
   const shareActivity = ref(true)
+  /** Se o membro recebe e-mail quando outro membro cria lista ou adiciona obra. Padrão ligado, como no banco. */
+  const notifyCommunity = ref(true)
 
   async function load(userId: string, force = false) {
     if (!force && loadedFor.value === userId) return
@@ -63,6 +67,16 @@ export const useProfileStore = defineStore('profile', () => {
     shareActivity.value = share
   }
 
+  async function loadNotifyCommunity(userId: string) {
+    notifyCommunity.value = await fetchNotifyCommunity(userId)
+  }
+
+  /** Em caso de falha o valor anterior é mantido e o erro sobe para a tela. */
+  async function saveNotifyCommunity(userId: string, notify: boolean) {
+    await updateNotifyCommunity(userId, notify)
+    notifyCommunity.value = notify
+  }
+
   function reset() {
     name.value = null
     avatarUrl.value = null
@@ -70,6 +84,7 @@ export const useProfileStore = defineStore('profile', () => {
     error.value = ''
     shareLists.value = true
     shareActivity.value = true
+    notifyCommunity.value = true
   }
 
   return {
@@ -78,12 +93,15 @@ export const useProfileStore = defineStore('profile', () => {
     error,
     shareLists,
     shareActivity,
+    notifyCommunity,
     load,
     saveName,
     loadShareLists,
     saveShareLists,
     loadShareActivity,
     saveShareActivity,
+    loadNotifyCommunity,
+    saveNotifyCommunity,
     reset,
   }
 })
