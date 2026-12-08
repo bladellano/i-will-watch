@@ -7,6 +7,7 @@ import GoogleSignInButton from '@/modules/auth/components/GoogleSignInButton.vue
 import { signIn, signInWithGoogle, type Credentials } from '@/modules/auth/services/auth.service'
 import { safeRedirect } from '@/modules/auth/utils/redirect'
 import loginBackground from '@/assets/images/login-background.webp'
+import { signupEnabled } from '@/router'
 
 const router = useRouter()
 const route = useRoute()
@@ -73,7 +74,7 @@ async function onGoogle() {
       </p>
       <p>Sua próxima sessão começa com uma boa lista! 👌</p>
     </section>
-    <p class="mt-4 text-center text-sm text-slate-400">
+    <p v-if="signupEnabled" class="mt-4 text-center text-sm text-slate-400">
       Não tem conta?
       <RouterLink :to="{ name: 'register' }" class="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">Cadastre-se</RouterLink>
     </p>

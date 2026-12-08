@@ -181,7 +181,7 @@ dist/                     # Build final (gerado, não versionado)
 - **Método:** E-mail e senha (Supabase Auth)
 - **RLS:** Todas as tabelas usam Row-Level Security para garantir que cada usuário veja apenas seus dados
 - **JWT:** Edge Functions validam o usuário pelo JWT do Supabase
-- **Limites:** Máximo de 10 identificações por IA a cada 24 horas (opcional)
+- **Limites:** Máximo de 10 identificações por IA por usuário a cada 24 horas, e teto global configurável (padrão: 50 por dia e 500 por mês) (opcional)
 
 Veja `docs/custos.md` para detalhes sobre controle de custos.
 

@@ -25,6 +25,15 @@ O frontend é um site estático (Vue + Vite). O backend (Supabase e Edge Functio
 
 Mesmos passos (build `npm run build`, publish `dist`, mesmas variáveis). Para o SPA fallback, crie `public/_redirects` com `/*  /index.html  200`. Para o `sw.js`, adicione o cabeçalho `Cache-Control: no-cache` em `netlify.toml`.
 
+## 2.1 Cadastro fechado e teto global de IA (antes de divulgar a URL)
+
+1. **Fechar o cadastro no servidor** (é a barreira real; o código da interface só esconde a tela): Supabase → **Authentication → Sign In / Providers** → desligue **Allow new users to sign up**. Isso vale também para o login com Google: quem ainda não tem conta não consegue criar uma por ele. Contas existentes continuam entrando normalmente.
+2. **Convidar alguém**: Supabase → **Authentication → Users → Invite user** (envia e-mail com link). Alternativa: ligue o cadastro, peça que a pessoa se cadastre e desligue de novo.
+3. Aplique a migration e publique a função: `npx supabase db push` e `npx supabase functions deploy identify-media`.
+4. Defina os tetos globais (opcional; padrão 50/dia e 500/mês): `npx supabase secrets set AI_GLOBAL_DAILY_LIMIT=50 AI_GLOBAL_MONTHLY_LIMIT=500`.
+5. No painel da OpenAI, configure também um **limite de gasto mensal** (segunda barreira, independente do código).
+6. Não defina `VITE_SIGNUP_ENABLED` no Vercel (ou deixe diferente de `true`) para manter o link "Cadastre-se" oculto.
+
 ## 3. Supabase Auth (obrigatório após publicar)
 
 Em Supabase → **Authentication → URL Configuration**:

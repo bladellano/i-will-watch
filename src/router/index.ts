@@ -1,6 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 
+/** Cadastro público: oculto por padrão. A barreira real é o Supabase (Allow new users to sign up). */
+export const signupEnabled = import.meta.env.VITE_SIGNUP_ENABLED === 'true'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -17,7 +20,13 @@ const router = createRouter({
     { path: '/capturar', name: 'capture-new', component: () => import('@/pages/CapturePage.vue'), meta: { requiresAuth: true } },
     { path: '/capturas/:id', name: 'capture', component: () => import('@/pages/CaptureDetailPage.vue'), meta: { requiresAuth: true } },
     { path: '/login', name: 'login', component: () => import('@/pages/LoginPage.vue'), meta: { guestOnly: true } },
-    { path: '/cadastro', name: 'register', component: () => import('@/pages/RegisterPage.vue'), meta: { guestOnly: true } },
+    {
+      path: '/cadastro',
+      name: 'register',
+      component: () => import('@/pages/RegisterPage.vue'),
+      meta: { guestOnly: true },
+      beforeEnter: () => (signupEnabled ? true : { name: 'login' }),
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

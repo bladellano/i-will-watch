@@ -16,6 +16,9 @@ Nenhuma outra chamada externa existe no código (verificado por busca de `fetch`
 
 - Só roda por clique explícito, com aviso de custo (cancelar não envia nada).
 - Teto de **10 identificações por usuário a cada 24 h** (janela móvel), contado em `ai_usage_log`.
+- Teto **global** (todos os usuários somados): **50 por 24 h** e **500 por mês civil (UTC)**, por padrão. Ajuste com `npx supabase secrets set AI_GLOBAL_DAILY_LIMIT=… AI_GLOBAL_MONTHLY_LIMIT=…` (sem novo deploy do código). Dimensione `limite mensal × custo médio por chamada` abaixo do orçamento da OpenAI.
+- Os tetos são verificados e reservados de forma atômica pela função SQL `reserve_ai_usage` (lock no banco), antes de chamar a OpenAI. Chamadas simultâneas não furam o limite.
+- Chamadas que falham antes de a IA responder liberam a vaga; as que respondem ficam registradas com os tokens reais.
 - Reserva atômica da captura: duplo clique ou duas abas não geram duas chamadas.
 - `reasoning.effort: low`, `max_output_tokens: 3000`, `store: false`, timeout de 90 s.
 - Imagens limitadas a 5 MB (JPEG/PNG/WebP) e apagadas ao concluir ou descartar a captura.
