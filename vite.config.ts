@@ -25,9 +25,9 @@ export default defineConfig({
       manifest: {
         name: 'Watchltr',
         short_name: 'Watchltr',
-        description: 'Capture indicações e organize seus filmes e séries.',
+        description: 'Transforme um print de filme ou série em registro organizado em segundos e organize suas listas para assistir depois.',
         lang: 'pt-BR',
-        start_url: '/',
+        start_url: '/app',
         scope: '/',
         display: 'standalone',
         theme_color: '#020617',
