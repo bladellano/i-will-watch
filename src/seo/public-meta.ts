@@ -84,6 +84,16 @@ export const publicPages = {
     title: 'Captura por print · registre filmes e séries em três passos',
     description: 'Envie um print de indicação, confirme o título certo e salve na sua lista em três passos, com privacidade e limites de uso explicados.',
   },
+  howItWorks: {
+    path: '/como-funciona',
+    title: 'Como funciona o Watchltr · quatro passos para registrar',
+    description: 'Veja como o Watchltr registra um filme ou série em quatro passos: criar listas, adicionar pelo nome ou por print e marcar como assistido.',
+  },
+  whyWatchlist: {
+    path: '/por-que-usar-uma-watchlist',
+    title: 'Por que usar uma watchlist para filmes e séries · Watchltr',
+    description: 'Motivos para usar uma watchlist: reunir indicações espalhadas, escolher mais rápido e lembrar o que já foi assistido ou está em andamento.',
+  },
   guideComparacaoLetterboxd: {
     path: '/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series',
     title: 'Watchltr e Letterboxd: qual usar · Watchltr',

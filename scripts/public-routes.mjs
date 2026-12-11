@@ -16,6 +16,8 @@ export const PUBLIC_ROUTES = [
   { path: '/perguntas-frequentes', lastmod: '2026-12-11' },
   { path: '/funcionalidades', lastmod: '2026-12-11' },
   { path: '/funcionalidades/captura-por-print', lastmod: '2026-12-11' },
+  { path: '/como-funciona', lastmod: '2026-12-11' },
+  { path: '/por-que-usar-uma-watchlist', lastmod: '2026-12-11' },
   { path: '/guias', lastmod: '2026-12-11' },
   { path: '/guias/o-que-e-watchlist', lastmod: '2026-12-11' },
   { path: '/guias/como-criar-lista-de-filmes-para-assistir', lastmod: '2026-12-11' },
