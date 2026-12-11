@@ -4,11 +4,15 @@ import { useHead } from '@unhead/vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { signupEnabled } from '@/config/signup'
 import { publicHead } from '@/seo/public-meta'
+import { websiteJsonLd } from '@/seo/structured-data'
 import PublicFooter from '@/components/public/PublicFooter.vue'
 
 const router = useRouter()
 
-useHead(publicHead('landing'))
+useHead({
+  ...publicHead('landing'),
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(websiteJsonLd()) }],
+})
 
 // Visitante autenticado vai para a área logada. A verificação acontece só no
 // navegador e por import dinâmico, para a página pública não carregar o
