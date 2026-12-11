@@ -1,6 +1,21 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { onMounted } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
 import { signupEnabled } from '@/config/signup'
+
+const router = useRouter()
+
+// Visitante autenticado vai para a área logada. A verificação acontece só no
+// navegador e por import dinâmico, para a página pública não carregar o
+// Supabase na pré-renderização (SEO-802 e SEO-206).
+onMounted(async () => {
+  const { useAuthStore } = await import('@/modules/auth/stores/auth.store')
+  const auth = useAuthStore()
+  await auth.init()
+  if (auth.isAuthenticated) {
+    router.replace({ name: 'home' })
+  }
+})
 </script>
 
 <template>
