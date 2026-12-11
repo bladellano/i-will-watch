@@ -17,7 +17,26 @@ interface Guide {
   publishedAt: string
 }
 
-const guides: Guide[] = []
+const guides: Guide[] = [
+  {
+    path: '/guias/o-que-e-watchlist',
+    title: 'O que é uma watchlist e como montar a sua',
+    description: 'Entenda o que é uma watchlist, onde as indicações se perdem e como montar uma lista em cinco passos.',
+    publishedAt: '2026-12-11',
+  },
+  {
+    path: '/guias/como-criar-lista-de-filmes-para-assistir',
+    title: 'Como criar uma lista de filmes para assistir',
+    description: 'Nomes claros, critérios simples e status: como montar uma lista que ajuda a escolher.',
+    publishedAt: '2026-12-11',
+  },
+  {
+    path: '/guias/como-organizar-indicacoes-de-filmes-e-series',
+    title: 'Como organizar indicações de filmes e séries',
+    description: 'Um método em quatro etapas para transformar prints, nomes e links em registros organizados.',
+    publishedAt: '2026-12-11',
+  },
+]
 
 const sorted = [...guides].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 

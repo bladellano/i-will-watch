@@ -20,6 +20,9 @@ export const routes: RouteRecordRaw[] = [
 
   { path: '/perguntas-frequentes', name: 'faq', component: () => import('@/pages/institutional/PerguntasFrequentesPage.vue'), meta: { seoManaged: true } },
   { path: '/guias', name: 'guides', component: () => import('@/pages/institutional/GuiasPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/o-que-e-watchlist', name: 'guide-watchlist', component: () => import('@/pages/guides/GuiaWatchlistPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/como-criar-lista-de-filmes-para-assistir', name: 'guide-criar-lista', component: () => import('@/pages/guides/GuiaCriarListaPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/como-organizar-indicacoes-de-filmes-e-series', name: 'guide-organizar-indicacoes', component: () => import('@/pages/guides/GuiaOrganizarIndicacoesPage.vue'), meta: { seoManaged: true } },
 
   // Camada privada, sob /app.
   { path: '/app', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },

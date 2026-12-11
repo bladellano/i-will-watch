@@ -13,7 +13,7 @@ export default defineConfig({
   // SEO-206: só a home é pré-renderizada por enquanto. /entrar e /criar-conta
   // e as rotas /app/* dependem de autenticação e ficam como SPA.
   ssgOptions: {
-    includedRoutes: () => ['/', '/sobre', '/contato', '/privacidade', '/termos', '/perguntas-frequentes', '/guias'],
+    includedRoutes: () => ['/', '/sobre', '/contato', '/privacidade', '/termos', '/perguntas-frequentes', '/guias', '/guias/o-que-e-watchlist', '/guias/como-criar-lista-de-filmes-para-assistir', '/guias/como-organizar-indicacoes-de-filmes-e-series'],
   },
   plugins: [
     vue(),
