@@ -66,6 +66,18 @@ const guides: Guide[] = [
     description: 'Registro de temporadas, status e retomada de séries em andamento, com critério para arquivar.',
     publishedAt: '2026-12-11',
   },
+  {
+    path: '/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series',
+    title: 'Watchltr e Letterboxd: qual usar para organizar filmes e séries',
+    description: 'Comparação de registro, listas, privacidade e custo, com fontes verificadas em dezembro de 2026.',
+    publishedAt: '2026-12-11',
+  },
+  {
+    path: '/guias/como-organizar-filmes-e-series-com-amigos',
+    title: 'Como organizar filmes e séries com amigos',
+    description: 'Listas compartilhadas: o que os outros membros veem, o que continua privado e como configurar.',
+    publishedAt: '2026-12-11',
+  },
 ]
 
 const sorted = [...guides].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))

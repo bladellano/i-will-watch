@@ -13,7 +13,7 @@ export default defineConfig({
   // SEO-206: só a home é pré-renderizada por enquanto. /entrar e /criar-conta
   // e as rotas /app/* dependem de autenticação e ficam como SPA.
   ssgOptions: {
-    includedRoutes: () => ['/', '/sobre', '/contato', '/privacidade', '/termos', '/perguntas-frequentes', '/guias', '/guias/o-que-e-watchlist', '/guias/como-criar-lista-de-filmes-para-assistir', '/guias/como-organizar-indicacoes-de-filmes-e-series', '/guias/o-que-assistir-hoje-como-escolher', '/guias/lista-de-series-para-assistir-como-acompanhar-temporadas', '/guias/como-registrar-filme-ou-serie-a-partir-de-print', '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena', '/guias/como-acompanhar-series-em-andamento'],
+    includedRoutes: () => ['/', '/sobre', '/contato', '/privacidade', '/termos', '/perguntas-frequentes', '/guias', '/guias/o-que-e-watchlist', '/guias/como-criar-lista-de-filmes-para-assistir', '/guias/como-organizar-indicacoes-de-filmes-e-series', '/guias/o-que-assistir-hoje-como-escolher', '/guias/lista-de-series-para-assistir-como-acompanhar-temporadas', '/guias/como-registrar-filme-ou-serie-a-partir-de-print', '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena', '/guias/como-acompanhar-series-em-andamento', '/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series', '/guias/como-organizar-filmes-e-series-com-amigos'],
   },
   plugins: [
     vue(),
