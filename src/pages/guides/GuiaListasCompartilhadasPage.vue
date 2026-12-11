@@ -4,9 +4,9 @@ import { RouterLink } from 'vue-router'
 import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
 import PublicBreadcrumb from '@/components/public/PublicBreadcrumb.vue'
 import RelatedPages from '@/components/public/RelatedPages.vue'
-import { publicHead } from '@/seo/public-meta'
+import { guideHead } from '@/seo/structured-data'
 
-useHead(publicHead('guideListasCompartilhadas'))
+useHead(guideHead('guideListasCompartilhadas'))
 </script>
 
 <template>

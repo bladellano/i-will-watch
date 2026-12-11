@@ -1,7 +1,8 @@
 // Dados estruturados do site (SEO-701). Só declara o que existe de verdade:
 // não há SearchAction (busca pública) nem avaliações.
 
-import { SITE_NAME, SITE_ORIGIN } from '@/seo/public-meta'
+import type { ReactiveHead } from '@unhead/vue'
+import { publicHead, publicPages, SITE_NAME, SITE_ORIGIN, type PublicPageKey } from '@/seo/public-meta'
 
 export function websiteJsonLd(): Record<string, unknown> {
   return {
@@ -44,5 +45,36 @@ export function breadcrumbJsonLd(entries: BreadcrumbEntry[]): Record<string, unk
       name: entry.name,
       item: new URL(entry.path, SITE_ORIGIN).href,
     })),
+  }
+}
+
+/**
+ * Datas e autoria dos guias (SEO-704). dateModified é a data da última revisão real do texto:
+ * alterar esse valor só quando o conteúdo mudar de fato.
+ */
+const GUIDE_DATES = { datePublished: '2026-12-11', dateModified: '2026-12-11' } as const
+
+export function blogPostingJsonLd(key: Extract<PublicPageKey, `guide${string}`>): Record<string, unknown> {
+  const page = publicPages[key]
+  const url = new URL(page.path, SITE_ORIGIN).href
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: page.title.replace(/ · Watchltr$/, ''),
+    description: page.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'pt-BR',
+    ...GUIDE_DATES,
+    author: { '@type': 'Person', name: 'Caio Silva', url: `${SITE_ORIGIN}/sobre` },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+  }
+}
+
+/** Cabeçalho de um guia: metadados da página mais o BlogPosting (SEO-704). */
+export function guideHead(key: Extract<PublicPageKey, `guide${string}`>): ReactiveHead {
+  return {
+    ...publicHead(key),
+    script: [{ type: 'application/ld+json' as const, innerHTML: JSON.stringify(blogPostingJsonLd(key)) }],
   }
 }
