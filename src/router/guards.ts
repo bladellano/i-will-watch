@@ -36,6 +36,8 @@ export function installRouterGuards(router: Router): void {
   })
 
   router.afterEach((to) => {
+    // No build de pré-renderização não há document; o título é gravado no HTML gerado.
+    if (typeof document === 'undefined') return
     const page = titles[String(to.name)]
     document.title = page ? `${page} · Minha lista de filmes e séries` : 'Minha lista de filmes e séries'
   })
