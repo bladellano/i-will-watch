@@ -23,6 +23,11 @@ export const routes: RouteRecordRaw[] = [
   { path: '/guias/o-que-e-watchlist', name: 'guide-watchlist', component: () => import('@/pages/guides/GuiaWatchlistPage.vue'), meta: { seoManaged: true } },
   { path: '/guias/como-criar-lista-de-filmes-para-assistir', name: 'guide-criar-lista', component: () => import('@/pages/guides/GuiaCriarListaPage.vue'), meta: { seoManaged: true } },
   { path: '/guias/como-organizar-indicacoes-de-filmes-e-series', name: 'guide-organizar-indicacoes', component: () => import('@/pages/guides/GuiaOrganizarIndicacoesPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/o-que-assistir-hoje-como-escolher', name: 'guide-o-que-assistir', component: () => import('@/pages/guides/GuiaOQueAssistirPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/lista-de-series-para-assistir-como-acompanhar-temporadas', name: 'guide-lista-series', component: () => import('@/pages/guides/GuiaListaSeriesPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/como-registrar-filme-ou-serie-a-partir-de-print', name: 'guide-registrar-print', component: () => import('@/pages/guides/GuiaRegistrarPrintPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena', name: 'guide-descobrir-nome', component: () => import('@/pages/guides/GuiaDescobrirNomePage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/como-acompanhar-series-em-andamento', name: 'guide-acompanhar-series', component: () => import('@/pages/guides/GuiaAcompanharSeriesPage.vue'), meta: { seoManaged: true } },
 
   // Camada privada, sob /app.
   { path: '/app', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },

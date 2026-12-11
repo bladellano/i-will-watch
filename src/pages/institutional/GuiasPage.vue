@@ -36,6 +36,36 @@ const guides: Guide[] = [
     description: 'Um método em quatro etapas para transformar prints, nomes e links em registros organizados.',
     publishedAt: '2026-12-11',
   },
+  {
+    path: '/guias/o-que-assistir-hoje-como-escolher',
+    title: 'O que assistir hoje: como escolher sem perder tempo',
+    description: 'Por que escolher cansa, o que dizem os estudos sobre excesso de opções e uma regra simples para decidir.',
+    publishedAt: '2026-12-11',
+  },
+  {
+    path: '/guias/lista-de-series-para-assistir-como-acompanhar-temporadas',
+    title: 'Lista de séries para assistir: como acompanhar temporadas',
+    description: 'Estrutura de uma lista de séries, registro de progresso e revisão, sem anotar cada episódio.',
+    publishedAt: '2026-12-11',
+  },
+  {
+    path: '/guias/como-registrar-filme-ou-serie-a-partir-de-print',
+    title: 'Como registrar um filme ou série a partir de um print',
+    description: 'Passo a passo para transformar um print de indicação em registro na lista, com confirmação do título certo.',
+    publishedAt: '2026-12-11',
+  },
+  {
+    path: '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena',
+    title: 'Como descobrir o nome de um filme ou série pela cena',
+    description: 'Métodos para identificar uma obra a partir de uma imagem, de uma cena ou de um trecho do enredo.',
+    publishedAt: '2026-12-11',
+  },
+  {
+    path: '/guias/como-acompanhar-series-em-andamento',
+    title: 'Como acompanhar séries em andamento',
+    description: 'Registro de temporadas, status e retomada de séries em andamento, com critério para arquivar.',
+    publishedAt: '2026-12-11',
+  },
 ]
 
 const sorted = [...guides].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
