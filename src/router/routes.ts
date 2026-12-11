@@ -10,7 +10,7 @@ const toApp = (to: RouteLocationGeneric) => ({ path: `/app${to.path}`, query: to
  */
 export const routes: RouteRecordRaw[] = [
   // Camada pública (indexável): home com proposta de valor.
-  { path: '/', name: 'landing', component: () => import('@/pages/PublicHomePage.vue') },
+  { path: '/', name: 'landing', component: () => import('@/pages/PublicHomePage.vue'), meta: { seoManaged: true } },
 
   // Camada privada, sob /app.
   { path: '/app', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },
