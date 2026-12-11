@@ -31,7 +31,7 @@ onMounted(async () => {
         <RouterLink :to="{ name: 'login' }" class="text-slate-300 hover:text-white">Entrar</RouterLink>
         <RouterLink
           v-if="signupEnabled"
-          :to="{ name: 'register' }"
+          :to="{ name: 'register', query: { origem: '/' } }"
           class="rounded-lg bg-indigo-500 px-3 py-1.5 font-medium text-white hover:bg-indigo-400"
         >
           Criar conta
@@ -57,7 +57,7 @@ onMounted(async () => {
         <div class="mt-8 flex flex-wrap gap-3">
           <RouterLink
             v-if="signupEnabled"
-            :to="{ name: 'register' }"
+            :to="{ name: 'register', query: { origem: '/' } }"
             class="rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white hover:bg-indigo-400"
           >
             Criar conta
@@ -188,7 +188,7 @@ onMounted(async () => {
         <div class="flex flex-wrap justify-center gap-3">
           <RouterLink
             v-if="signupEnabled"
-            :to="{ name: 'register' }"
+            :to="{ name: 'register', query: { origem: '/' } }"
             class="rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white hover:bg-indigo-400"
           >
             Criar conta
