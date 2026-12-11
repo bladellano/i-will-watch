@@ -17,10 +17,10 @@ async function scan(page: Page, label: string) {
 }
 
 test('acessibilidade: telas públicas', async ({ page }) => {
-  await page.goto('/login')
+  await page.goto('/entrar')
   await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible()
   await scan(page, 'login')
-  await page.goto('/cadastro')
+  await page.goto('/criar-conta')
   await expect(page.getByRole('heading', { name: 'Criar conta' })).toBeVisible()
   await scan(page, 'cadastro')
 })
@@ -39,11 +39,11 @@ test('acessibilidade: telas autenticadas e diálogos', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Adicionar filme ou série' })).toBeVisible()
   await scan(page, 'adicionar')
 
-  await page.goto('/capturar')
+  await page.goto('/app/capturar')
   await expect(page.getByRole('heading', { name: 'Nova captura' })).toBeVisible()
   await scan(page, 'nova captura')
 
-  await page.goto('/')
+  await page.goto('/app')
   await page.getByRole('main').getByRole('listitem').first().getByRole('link').click()
   await expect(page.getByRole('main')).toBeVisible()
   await scan(page, 'lista')

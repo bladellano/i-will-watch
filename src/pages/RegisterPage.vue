@@ -28,7 +28,7 @@ async function onSubmit(credentials: Credentials & { name?: string }) {
   error.value = ''
   try {
     const signedIn = await signUp(credentials)
-    if (signedIn) await router.push('/')
+    if (signedIn) await router.push({ name: 'home' })
     else needsConfirmation.value = true
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Erro inesperado.'

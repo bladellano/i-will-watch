@@ -14,7 +14,11 @@ const route = useRoute()
 const loading = ref(false)
 const error = ref('')
 
-const redirectPath = computed(() => safeRedirect(route.query.redirect))
+// Sem destino explícito, o login leva para a área logada (/app), e não para a home pública.
+const redirectPath = computed(() => {
+  const path = safeRedirect(route.query.redirect)
+  return path === '/' ? '/app' : path
+})
 
 async function onSubmit(credentials: Credentials) {
   loading.value = true

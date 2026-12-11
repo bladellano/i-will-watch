@@ -24,7 +24,7 @@ test('perfil: editar o nome e vê-lo no cabeçalho', async ({ page }) => {
 })
 
 test('cadastro exige o nome', async ({ page }) => {
-  await page.goto('/cadastro')
+  await page.goto('/criar-conta')
   await page.getByLabel('E-mail').fill('alguem@exemplo.com')
   await page.getByLabel('Senha').fill('123456')
   const submit = page.getByRole('button', { name: 'Cadastrar' })

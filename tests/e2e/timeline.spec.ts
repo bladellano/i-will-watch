@@ -41,7 +41,7 @@ test('Observações salvas aparecem na timeline da home; editar e tirar da timel
   await expect(page.getByRole('status')).toContainText('começou a assistir')
 
   // Aparece na timeline da home.
-  await page.goto('/')
+  await page.goto('/app')
   await expect(page.getByRole('heading', { name: 'Timeline da comunidade' })).toBeVisible()
   const card = page.getByRole('listitem').filter({ hasText: text })
   await expect(card).toHaveCount(1)
@@ -98,7 +98,7 @@ test('Observações salvas aparecem na timeline da home; editar e tirar da timel
   await page.getByLabel('Observações').fill(`${text} segunda versão`)
   await page.getByRole('button', { name: 'Salvar alterações' }).click()
   await expect(page.getByText('Publicado na timeline.')).toBeVisible()
-  await page.goto('/')
+  await page.goto('/app')
   await expect(page.getByRole('listitem').filter({ hasText: `${text} segunda versão` })).toHaveCount(1)
 
   // Limpeza: excluir a lista de teste.
@@ -112,7 +112,7 @@ test('Observações salvas aparecem na timeline da home; editar e tirar da timel
 test('perfil: liga e desliga a atividade na comunidade', async ({ page }) => {
   requireTestUser()
   await login(page)
-  await page.goto('/perfil')
+  await page.goto('/app/perfil')
   const toggle = page.getByRole('switch', { name: /Mostrar minha atividade na comunidade/ })
   await expect(toggle).toBeEnabled()
   const initial = await toggle.isChecked()

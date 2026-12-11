@@ -53,6 +53,6 @@ test('captura: aviso de custo, limite simulado e descarte', async ({ page }) => 
   await page.getByRole('link', { name: title }).click()
   await page.getByRole('button', { name: 'Descartar' }).click()
   await page.getByRole('dialog', { name: 'Descartar captura' }).getByRole('button', { name: 'Descartar' }).click()
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/app')
   await expect(page.getByRole('region', { name: 'Capturas pendentes' })).not.toContainText(title)
 })

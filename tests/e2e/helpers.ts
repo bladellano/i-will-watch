@@ -11,7 +11,7 @@ export function requireTestUser() {
 }
 
 export async function login(page: Page) {
-  await page.goto('/login')
+  await page.goto('/entrar')
   await page.getByLabel('E-mail').fill(USER.email)
   await page.getByLabel('Senha').fill(USER.password)
   await page.getByRole('button', { name: 'Entrar' }).click()

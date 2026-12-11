@@ -1,32 +1,52 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, type RouteLocationGeneric } from 'vue-router'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
 
 /** Cadastro público: oculto por padrão. A barreira real é o Supabase (Allow new users to sign up). */
 export const signupEnabled = import.meta.env.VITE_SIGNUP_ENABLED === 'true'
 
+/** Redireciona um caminho antigo para o mesmo caminho dentro de /app, preservando parâmetros e query. */
+const toApp = (to: RouteLocationGeneric) => ({ path: `/app${to.path}`, query: to.query })
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },
-    { path: '/adicionar', name: 'add-media', component: () => import('@/pages/AddMediaPage.vue'), meta: { requiresAuth: true } },
-    { path: '/listas/:listaId', name: 'list', component: () => import('@/pages/ListPage.vue'), meta: { requiresAuth: true } },
+    // Camada pública (indexável): home com proposta de valor.
+    { path: '/', name: 'landing', component: () => import('@/pages/PublicHomePage.vue') },
+
+    // Camada privada, sob /app.
+    { path: '/app', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },
+    { path: '/app/adicionar', name: 'add-media', component: () => import('@/pages/AddMediaPage.vue'), meta: { requiresAuth: true } },
+    { path: '/app/listas/:listaId', name: 'list', component: () => import('@/pages/ListPage.vue'), meta: { requiresAuth: true } },
     {
-      path: '/listas/:listaId/obras/:vinculoId',
+      path: '/app/listas/:listaId/obras/:vinculoId',
       name: 'list-item',
       component: () => import('@/pages/MediaDetailPage.vue'),
       meta: { requiresAuth: true },
     },
-    { path: '/perfil', name: 'profile', component: () => import('@/pages/ProfilePage.vue'), meta: { requiresAuth: true } },
-    { path: '/capturar', name: 'capture-new', component: () => import('@/pages/CapturePage.vue'), meta: { requiresAuth: true } },
-    { path: '/capturas/:id', name: 'capture', component: () => import('@/pages/CaptureDetailPage.vue'), meta: { requiresAuth: true } },
-    { path: '/login', name: 'login', component: () => import('@/pages/LoginPage.vue'), meta: { guestOnly: true } },
+    { path: '/app/perfil', name: 'profile', component: () => import('@/pages/ProfilePage.vue'), meta: { requiresAuth: true } },
+    { path: '/app/capturar', name: 'capture-new', component: () => import('@/pages/CapturePage.vue'), meta: { requiresAuth: true } },
+    { path: '/app/capturas/:id', name: 'capture', component: () => import('@/pages/CaptureDetailPage.vue'), meta: { requiresAuth: true } },
+
+    // Entrada e cadastro.
+    { path: '/entrar', name: 'login', component: () => import('@/pages/LoginPage.vue'), meta: { guestOnly: true } },
     {
-      path: '/cadastro',
+      path: '/criar-conta',
       name: 'register',
       component: () => import('@/pages/RegisterPage.vue'),
       meta: { guestOnly: true },
       beforeEnter: () => (signupEnabled ? true : { name: 'login' }),
     },
+
+    // Compatibilidade com links antigos (favoritos e PWA já instalado).
+    { path: '/login', redirect: (to) => ({ path: '/entrar', query: to.query }) },
+    { path: '/cadastro', redirect: (to) => ({ path: '/criar-conta', query: to.query }) },
+    { path: '/adicionar', redirect: toApp },
+    { path: '/perfil', redirect: toApp },
+    { path: '/capturar', redirect: toApp },
+    { path: '/capturas/:id', redirect: toApp },
+    { path: '/listas/:listaId', redirect: toApp },
+    { path: '/listas/:listaId/obras/:vinculoId', redirect: toApp },
+
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
@@ -35,8 +55,12 @@ router.beforeEach(async (to) => {
   const auth = useAuthStore()
   await auth.init()
 
+  // Visitante autenticado na home pública vai para a área logada.
+  if (to.name === 'landing' && auth.isAuthenticated) {
+    return { name: 'home' }
+  }
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
-    return { name: 'login', query: to.fullPath !== '/' ? { redirect: to.fullPath } : undefined }
+    return { name: 'login', query: { redirect: to.fullPath } }
   }
   if (to.meta.guestOnly && auth.isAuthenticated) {
     return { name: 'home' }
@@ -44,6 +68,7 @@ router.beforeEach(async (to) => {
 })
 
 const titles: Record<string, string> = {
+  landing: 'Organize filmes e séries',
   home: 'Suas listas',
   'add-media': 'Adicionar filme ou série',
   list: 'Lista',
