@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest'
+import { websiteJsonLd } from '@/seo/structured-data'
+
+describe('websiteJsonLd', () => {
+  const serialized = JSON.stringify(websiteJsonLd())
+
+  it('gera JSON válido com o tipo WebSite e o idioma pt-BR', () => {
+    const data = JSON.parse(serialized)
+    expect(data['@type']).toBe('WebSite')
+    expect(data.name).toBe('Watchltr')
+    expect(data.url).toBe('https://watchltr.top/')
+    expect(data.inLanguage).toBe('pt-BR')
+  })
+
+  it('não declara busca pública nem avaliações', () => {
+    expect(serialized).not.toContain('SearchAction')
+    expect(serialized).not.toContain('aggregateRating')
+    expect(serialized).not.toContain('Review')
+  })
+})
