@@ -54,6 +54,31 @@ export const publicPages = {
     title: 'Como criar uma lista de filmes para assistir · Watchltr',
     description: 'Crie uma lista de filmes para assistir com nomes claros, critérios simples e status, sem excesso de listas ou títulos parados.',
   },
+  guideOQueAssistir: {
+    path: '/guias/o-que-assistir-hoje-como-escolher',
+    title: 'O que assistir hoje: como escolher sem perder tempo · Watchltr',
+    description: 'Por que escolher o que assistir cansa, o que dizem os estudos sobre excesso de opções e uma regra simples para decidir.',
+  },
+  guideListaSeries: {
+    path: '/guias/lista-de-series-para-assistir-como-acompanhar-temporadas',
+    title: 'Lista de séries para assistir: como acompanhar temporadas · Watchltr',
+    description: 'Estruture uma lista de séries com status, observações de progresso e revisão, sem anotar cada episódio.',
+  },
+  guideRegistrarPrint: {
+    path: '/guias/como-registrar-filme-ou-serie-a-partir-de-print',
+    title: 'Como registrar um filme ou série a partir de um print · Watchltr',
+    description: 'Passo a passo para transformar um print de indicação em registro na lista, com confirmação do título certo.',
+  },
+  guideDescobrirNome: {
+    path: '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena',
+    title: 'Como descobrir o nome de um filme ou série pela cena · Watchltr',
+    description: 'Métodos para identificar um filme ou série a partir de uma imagem, de uma cena ou de um trecho do enredo.',
+  },
+  guideAcompanharSeries: {
+    path: '/guias/como-acompanhar-series-em-andamento',
+    title: 'Como acompanhar séries em andamento · Watchltr',
+    description: 'Como registrar temporadas, episódios e status de séries em andamento, retomar depois de uma pausa e arquivar com critério.',
+  },
   guideOrganizarIndicacoes: {
     path: '/guias/como-organizar-indicacoes-de-filmes-e-series',
     title: 'Como organizar indicações de filmes e séries · Watchltr',

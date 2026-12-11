@@ -18,4 +18,9 @@ export const PUBLIC_ROUTES = [
   { path: '/guias/o-que-e-watchlist', lastmod: '2026-12-11' },
   { path: '/guias/como-criar-lista-de-filmes-para-assistir', lastmod: '2026-12-11' },
   { path: '/guias/como-organizar-indicacoes-de-filmes-e-series', lastmod: '2026-12-11' },
+  { path: '/guias/o-que-assistir-hoje-como-escolher', lastmod: '2026-12-11' },
+  { path: '/guias/lista-de-series-para-assistir-como-acompanhar-temporadas', lastmod: '2026-12-11' },
+  { path: '/guias/como-registrar-filme-ou-serie-a-partir-de-print', lastmod: '2026-12-11' },
+  { path: '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena', lastmod: '2026-12-11' },
+  { path: '/guias/como-acompanhar-series-em-andamento', lastmod: '2026-12-11' },
 ]
