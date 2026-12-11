@@ -51,13 +51,14 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
+  // Rotas públicas (home e 404) não inicializam a autenticação: assim o build
+  // de pré-renderização não carrega o Supabase (SEO-206). A home verifica a
+  // sessão depois de montar no navegador.
+  if (!to.meta.requiresAuth && !to.meta.guestOnly) return
+
   const auth = useAuthStore()
   await auth.init()
 
-  // Visitante autenticado na home pública vai para a área logada.
-  if (to.name === 'landing' && auth.isAuthenticated) {
-    return { name: 'home' }
-  }
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
     return { name: 'login', query: { redirect: to.fullPath } }
   }
