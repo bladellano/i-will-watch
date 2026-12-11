@@ -74,6 +74,16 @@ export const publicPages = {
     title: 'Como descobrir o nome de um filme ou série pela cena · Watchltr',
     description: 'Métodos para identificar um filme ou série a partir de uma imagem, de uma cena ou de um trecho do enredo.',
   },
+  guideComparacaoLetterboxd: {
+    path: '/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series',
+    title: 'Watchltr e Letterboxd: qual usar para organizar filmes e séries · Watchltr',
+    description: 'Comparação entre Watchltr e Letterboxd: registro, listas, privacidade e custo, com fontes verificadas em dezembro de 2026.',
+  },
+  guideListasCompartilhadas: {
+    path: '/guias/como-organizar-filmes-e-series-com-amigos',
+    title: 'Como organizar filmes e séries com amigos · Watchltr',
+    description: 'Listas compartilhadas no Watchltr: o que os outros membros veem, o que continua privado e como configurar.',
+  },
   guideAcompanharSeries: {
     path: '/guias/como-acompanhar-series-em-andamento',
     title: 'Como acompanhar séries em andamento · Watchltr',

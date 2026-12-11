@@ -23,4 +23,6 @@ export const PUBLIC_ROUTES = [
   { path: '/guias/como-registrar-filme-ou-serie-a-partir-de-print', lastmod: '2026-12-11' },
   { path: '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena', lastmod: '2026-12-11' },
   { path: '/guias/como-acompanhar-series-em-andamento', lastmod: '2026-12-11' },
+  { path: '/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series', lastmod: '2026-12-11' },
+  { path: '/guias/como-organizar-filmes-e-series-com-amigos', lastmod: '2026-12-11' },
 ]

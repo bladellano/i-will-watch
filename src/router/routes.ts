@@ -28,6 +28,8 @@ export const routes: RouteRecordRaw[] = [
   { path: '/guias/como-registrar-filme-ou-serie-a-partir-de-print', name: 'guide-registrar-print', component: () => import('@/pages/guides/GuiaRegistrarPrintPage.vue'), meta: { seoManaged: true } },
   { path: '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena', name: 'guide-descobrir-nome', component: () => import('@/pages/guides/GuiaDescobrirNomePage.vue'), meta: { seoManaged: true } },
   { path: '/guias/como-acompanhar-series-em-andamento', name: 'guide-acompanhar-series', component: () => import('@/pages/guides/GuiaAcompanharSeriesPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series', name: 'guide-comparacao-letterboxd', component: () => import('@/pages/guides/GuiaComparacaoLetterboxdPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias/como-organizar-filmes-e-series-com-amigos', name: 'guide-listas-compartilhadas', component: () => import('@/pages/guides/GuiaListasCompartilhadasPage.vue'), meta: { seoManaged: true } },
 
   // Camada privada, sob /app.
   { path: '/app', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },
