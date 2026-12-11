@@ -74,6 +74,16 @@ export const publicPages = {
     title: 'Como descobrir o nome de um filme ou série pela cena · Watchltr',
     description: 'Métodos para identificar um filme ou série a partir de uma imagem, de uma cena ou de um trecho do enredo.',
   },
+  features: {
+    path: '/funcionalidades',
+    title: 'Funcionalidades do Watchltr · listas e captura por print',
+    description: 'Listas personalizadas, filmes e séries na mesma coleção, captura de indicações por print e instalação no celular como aplicativo.',
+  },
+  featureCapturaPrint: {
+    path: '/funcionalidades/captura-por-print',
+    title: 'Captura por print · registre filmes e séries em três passos',
+    description: 'Envie um print de indicação, confirme o título certo e salve na sua lista em três passos, com privacidade e limites de uso explicados.',
+  },
   guideComparacaoLetterboxd: {
     path: '/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series',
     title: 'Watchltr e Letterboxd: qual usar para organizar filmes e séries · Watchltr',
