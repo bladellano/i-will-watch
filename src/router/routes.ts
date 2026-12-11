@@ -1,0 +1,51 @@
+import type { RouteLocationGeneric, RouteRecordRaw } from 'vue-router'
+import { signupEnabled } from '@/config/signup'
+
+/** Redireciona um caminho antigo para o mesmo caminho dentro de /app, preservando parâmetros e query. */
+const toApp = (to: RouteLocationGeneric) => ({ path: `/app${to.path}`, query: to.query })
+
+/**
+ * Fonte única das rotas da aplicação. Não importa autenticação nem Supabase,
+ * para poder ser usada também na pré-renderização das páginas públicas (SEO-206).
+ */
+export const routes: RouteRecordRaw[] = [
+  // Camada pública (indexável): home com proposta de valor.
+  { path: '/', name: 'landing', component: () => import('@/pages/PublicHomePage.vue') },
+
+  // Camada privada, sob /app.
+  { path: '/app', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },
+  { path: '/app/adicionar', name: 'add-media', component: () => import('@/pages/AddMediaPage.vue'), meta: { requiresAuth: true } },
+  { path: '/app/listas/:listaId', name: 'list', component: () => import('@/pages/ListPage.vue'), meta: { requiresAuth: true } },
+  {
+    path: '/app/listas/:listaId/obras/:vinculoId',
+    name: 'list-item',
+    component: () => import('@/pages/MediaDetailPage.vue'),
+    meta: { requiresAuth: true },
+  },
+  { path: '/app/perfil', name: 'profile', component: () => import('@/pages/ProfilePage.vue'), meta: { requiresAuth: true } },
+  { path: '/app/capturar', name: 'capture-new', component: () => import('@/pages/CapturePage.vue'), meta: { requiresAuth: true } },
+  { path: '/app/capturas/:id', name: 'capture', component: () => import('@/pages/CaptureDetailPage.vue'), meta: { requiresAuth: true } },
+
+  // Entrada e cadastro.
+  { path: '/entrar', name: 'login', component: () => import('@/pages/LoginPage.vue'), meta: { guestOnly: true } },
+  {
+    path: '/criar-conta',
+    name: 'register',
+    component: () => import('@/pages/RegisterPage.vue'),
+    meta: { guestOnly: true },
+    beforeEnter: () => (signupEnabled ? true : { name: 'login' }),
+  },
+
+  // Compatibilidade com links antigos (favoritos e PWA já instalado).
+  { path: '/login', redirect: (to) => ({ path: '/entrar', query: to.query }) },
+  { path: '/cadastro', redirect: (to) => ({ path: '/criar-conta', query: to.query }) },
+  { path: '/adicionar', redirect: toApp },
+  { path: '/perfil', redirect: toApp },
+  { path: '/capturar', redirect: toApp },
+  { path: '/capturas/:id', redirect: toApp },
+  { path: '/listas/:listaId', redirect: toApp },
+  { path: '/listas/:listaId/obras/:vinculoId', redirect: toApp },
+
+  // Caminho inexistente: página 404 (não redireciona para a home).
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/pages/NotFoundPage.vue') },
+]
