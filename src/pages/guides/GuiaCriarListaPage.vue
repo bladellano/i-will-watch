@@ -2,6 +2,8 @@
 import { useHead } from '@unhead/vue'
 import { RouterLink } from 'vue-router'
 import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
+import PublicBreadcrumb from '@/components/public/PublicBreadcrumb.vue'
+import RelatedPages from '@/components/public/RelatedPages.vue'
 import { publicHead } from '@/seo/public-meta'
 
 useHead(publicHead('guideCriarLista'))
@@ -11,10 +13,8 @@ useHead(publicHead('guideCriarLista'))
   <PublicPageLayout>
     <article class="space-y-8">
       <header class="space-y-3">
-        <p class="text-sm text-slate-400">
-          <RouterLink :to="{ name: 'guides' }" class="text-indigo-300 hover:text-indigo-200">Guias</RouterLink>
-          · Publicado em 11 de dezembro de 2026
-        </p>
+        <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Como criar uma lista de filmes para assistir' }]" />
+        <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
         <h1 class="text-3xl font-bold leading-tight">Como criar uma lista de filmes para assistir</h1>
         <p class="text-slate-300">
           Uma lista de filmes para assistir só funciona quando é fácil de ler e de usar. Se ela mistura tudo, com títulos sem
@@ -241,6 +241,7 @@ useHead(publicHead('guideCriarLista'))
           </li>
         </ul>
       </section>
+      <RelatedPages />
     </article>
   </PublicPageLayout>
 </template>
