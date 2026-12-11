@@ -1,6 +1,6 @@
 // Checklist on-page das páginas públicas pré-renderizadas (SEO-606).
 // Roda sobre o dist gerado pelo vite-ssg. Falha o build se alguma página estiver fora do checklist.
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { PUBLIC_ROUTES } from './public-routes.mjs'
 
@@ -15,6 +15,14 @@ const attr = (tag, name) => {
 }
 
 const failures = []
+
+// Chunks com código do Supabase: páginas públicas não podem pré-carregá-los (SEO-802).
+const assetsDir = join(DIST, 'assets')
+const supabaseChunks = new Set(
+  existsSync(assetsDir)
+    ? readdirSync(assetsDir).filter((file) => file.endsWith('.js') && readFileSync(join(assetsDir, file), 'utf8').includes('supabase'))
+    : [],
+)
 const titles = new Map()
 const descriptions = new Map()
 
@@ -39,6 +47,10 @@ for (const { path } of PUBLIC_ROUTES) {
   if (description) descriptions.set(description, [...(descriptions.get(description) ?? []), path])
 
   if (!html.includes('rel="canonical"')) fail('sem canonical')
+
+  for (const [, href] of html.matchAll(/<link rel="modulepreload"[^>]*href="\/assets\/([^"]+)"/g)) {
+    if (supabaseChunks.has(href)) fail(`pré-carrega código do Supabase: ${href}`)
+  }
 
   // H1 único e hierarquia de títulos sem saltos.
   const headings = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]))
