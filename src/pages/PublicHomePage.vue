@@ -2,6 +2,7 @@
 import { onMounted } from 'vue'
 import { useHead } from '@unhead/vue'
 import { RouterLink, useRouter } from 'vue-router'
+import PublicHeader from '@/components/public/PublicHeader.vue'
 import { signupEnabled } from '@/config/signup'
 import { publicHead } from '@/seo/public-meta'
 import { websiteJsonLd } from '@/seo/structured-data'
@@ -29,19 +30,7 @@ onMounted(async () => {
 
 <template>
   <div class="min-h-screen bg-slate-950 text-slate-100">
-    <header class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
-      <span class="text-lg font-semibold tracking-tight">Watchltr</span>
-      <nav class="flex items-center gap-4 text-sm">
-        <RouterLink :to="{ name: 'login' }" class="inline-flex min-h-[24px] items-center text-slate-300 hover:text-white">Entrar</RouterLink>
-        <RouterLink
-          v-if="signupEnabled"
-          :to="{ name: 'register', query: { origem: '/' } }"
-          class="rounded-lg bg-indigo-600 px-3 py-1.5 font-medium text-white hover:bg-indigo-700"
-        >
-          Criar conta
-        </RouterLink>
-      </nav>
-    </header>
+    <PublicHeader />
 
     <main class="mx-auto max-w-3xl px-5 pb-16">
       <section class="pt-10 pb-12">
