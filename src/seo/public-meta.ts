@@ -44,6 +44,21 @@ export const publicPages = {
     title: 'Guias para organizar filmes e séries · Watchltr',
     description: 'Guias do Watchltr para transformar indicações de filmes e séries em listas organizadas, com data de publicação.',
   },
+  guideWatchlist: {
+    path: '/guias/o-que-e-watchlist',
+    title: 'O que é uma watchlist e como montar a sua · Watchltr',
+    description: 'Entenda o que é uma watchlist, onde as indicações se perdem e como montar uma lista de filmes e séries em cinco passos.',
+  },
+  guideCriarLista: {
+    path: '/guias/como-criar-lista-de-filmes-para-assistir',
+    title: 'Como criar uma lista de filmes para assistir · Watchltr',
+    description: 'Crie uma lista de filmes para assistir com nomes claros, critérios simples e status, sem excesso de listas ou títulos parados.',
+  },
+  guideOrganizarIndicacoes: {
+    path: '/guias/como-organizar-indicacoes-de-filmes-e-series',
+    title: 'Como organizar indicações de filmes e séries · Watchltr',
+    description: 'Método em quatro etapas para transformar prints, nomes e links de indicações em registros organizados, com o título certo.',
+  },
 } as const
 
 export type PublicPageKey = keyof typeof publicPages
