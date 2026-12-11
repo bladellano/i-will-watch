@@ -4,6 +4,7 @@ import { useHead } from '@unhead/vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { signupEnabled } from '@/config/signup'
 import { publicHead } from '@/seo/public-meta'
+import PublicFooter from '@/components/public/PublicFooter.vue'
 
 const router = useRouter()
 
@@ -201,5 +202,7 @@ onMounted(async () => {
         </div>
       </section>
     </main>
+
+    <PublicFooter />
   </div>
 </template>

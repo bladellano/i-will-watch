@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import PublicFooter from '@/components/public/PublicFooter.vue'
 </script>
 
 <template>
@@ -15,13 +16,6 @@ import { RouterLink } from 'vue-router'
       <slot />
     </main>
 
-    <footer class="mx-auto max-w-3xl border-t border-slate-800 px-5 py-6 text-sm text-slate-400">
-      <nav class="flex flex-wrap gap-4">
-        <RouterLink :to="{ name: 'about' }" class="hover:text-white">Sobre</RouterLink>
-        <RouterLink :to="{ name: 'contact' }" class="hover:text-white">Contato</RouterLink>
-        <RouterLink :to="{ name: 'privacy' }" class="hover:text-white">Privacidade</RouterLink>
-        <RouterLink :to="{ name: 'terms' }" class="hover:text-white">Termos</RouterLink>
-      </nav>
-    </footer>
+    <PublicFooter />
   </div>
 </template>
