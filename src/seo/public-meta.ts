@@ -17,22 +17,22 @@ export const publicPages = {
   about: {
     path: '/sobre',
     title: 'Sobre o Watchltr · projeto em beta',
-    description: 'Conheça o Watchltr, o projeto por trás do app para registrar filmes e séries por captura de tela, e o estado do beta.',
+    description: 'Conheça o Watchltr, o projeto por trás do app para registrar filmes e séries por captura de tela, o estado do beta e quem está por trás dele.',
   },
   contact: {
     path: '/contato',
     title: 'Contato · Watchltr',
-    description: 'Fale com o Watchltr para dúvidas, sugestões ou relatos de erro. O canal oficial é o perfil no Instagram.',
+    description: 'Fale com o Watchltr para tirar dúvidas, enviar sugestões ou relatar erros pelo canal oficial, que é o perfil do projeto no Instagram.',
   },
   privacy: {
     path: '/privacidade',
     title: 'Política de privacidade · Watchltr',
-    description: 'Quais dados o Watchltr trata, para que servem, quais serviços externos recebem dados e como exercer seus direitos.',
+    description: 'Quais dados o Watchltr trata, para que servem, quais serviços externos recebem dados, incluindo OpenAI e TMDB, e como exercer seus direitos.',
   },
   terms: {
     path: '/termos',
     title: 'Termos de uso · Watchltr',
-    description: 'Regras de uso do Watchltr: conta, identificação por IA, estado beta, dados de catálogo do TMDB e alterações.',
+    description: 'Regras de uso do Watchltr: conta, identificação por IA, estado beta, dados de catálogo do TMDB, alterações e limites do serviço.',
   },
   faq: {
     path: '/perguntas-frequentes',
@@ -42,12 +42,12 @@ export const publicPages = {
   guides: {
     path: '/guias',
     title: 'Guias para organizar filmes e séries · Watchltr',
-    description: 'Guias do Watchltr para transformar indicações de filmes e séries em listas organizadas, com data de publicação.',
+    description: 'Guias do Watchltr para transformar indicações de filmes e séries em listas organizadas, com data de publicação em cada texto e fontes citadas.',
   },
   guideWatchlist: {
     path: '/guias/o-que-e-watchlist',
     title: 'O que é uma watchlist e como montar a sua · Watchltr',
-    description: 'Entenda o que é uma watchlist, onde as indicações se perdem e como montar uma lista de filmes e séries em cinco passos.',
+    description: 'Entenda o que é uma watchlist, onde as indicações se perdem e como montar uma lista de filmes e séries em cinco passos, com exemplo.',
   },
   guideCriarLista: {
     path: '/guias/como-criar-lista-de-filmes-para-assistir',
@@ -56,23 +56,23 @@ export const publicPages = {
   },
   guideOQueAssistir: {
     path: '/guias/o-que-assistir-hoje-como-escolher',
-    title: 'O que assistir hoje: como escolher sem perder tempo · Watchltr',
-    description: 'Por que escolher o que assistir cansa, o que dizem os estudos sobre excesso de opções e uma regra simples para decidir.',
+    title: 'O que assistir hoje: como escolher · Watchltr',
+    description: 'Por que escolher o que assistir cansa, o que dizem os estudos sobre excesso de opções e uma regra simples para decidir hoje.',
   },
   guideListaSeries: {
     path: '/guias/lista-de-series-para-assistir-como-acompanhar-temporadas',
-    title: 'Lista de séries para assistir: como acompanhar temporadas · Watchltr',
-    description: 'Estruture uma lista de séries com status, observações de progresso e revisão, sem anotar cada episódio.',
+    title: 'Lista de séries para assistir · Watchltr',
+    description: 'Estruture uma lista de séries com status, observações de progresso e revisão periódica, sem precisar anotar cada episódio do começo ao fim.',
   },
   guideRegistrarPrint: {
     path: '/guias/como-registrar-filme-ou-serie-a-partir-de-print',
-    title: 'Como registrar um filme ou série a partir de um print · Watchltr',
-    description: 'Passo a passo para transformar um print de indicação em registro na lista, com confirmação do título certo.',
+    title: 'Registrar filme ou série a partir de um print · Watchltr',
+    description: 'Passo a passo para transformar um print de indicação em registro na lista, com confirmação do título certo antes de salvar, sem digitar o nome.',
   },
   guideDescobrirNome: {
     path: '/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena',
-    title: 'Como descobrir o nome de um filme ou série pela cena · Watchltr',
-    description: 'Métodos para identificar um filme ou série a partir de uma imagem, de uma cena ou de um trecho do enredo.',
+    title: 'Descobrir o nome de um filme ou série pela cena · Watchltr',
+    description: 'Métodos para identificar um filme ou série a partir de uma imagem, de uma cena ou de um trecho do enredo, com pesquisa reversa e busca por palavras.',
   },
   features: {
     path: '/funcionalidades',
@@ -86,13 +86,13 @@ export const publicPages = {
   },
   guideComparacaoLetterboxd: {
     path: '/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series',
-    title: 'Watchltr e Letterboxd: qual usar para organizar filmes e séries · Watchltr',
+    title: 'Watchltr e Letterboxd: qual usar · Watchltr',
     description: 'Comparação entre Watchltr e Letterboxd: registro, listas, privacidade e custo, com fontes verificadas em dezembro de 2026.',
   },
   guideListasCompartilhadas: {
     path: '/guias/como-organizar-filmes-e-series-com-amigos',
     title: 'Como organizar filmes e séries com amigos · Watchltr',
-    description: 'Listas compartilhadas no Watchltr: o que os outros membros veem, o que continua privado e como configurar.',
+    description: 'Listas compartilhadas no Watchltr: o que os outros membros veem, o que continua privado, como configurar e como montar uma lista de grupo.',
   },
   guideAcompanharSeries: {
     path: '/guias/como-acompanhar-series-em-andamento',

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
-    "build-only": "node scripts/lint-public-urls.mjs && vite-ssg build && node scripts/generate-sitemap.mjs",
+    "build-only": "node scripts/lint-public-urls.mjs && vite-ssg build && node scripts/lint-public-html.mjs dist && node scripts/generate-sitemap.mjs",
     "type-check": "vue-tsc --build",
     "generate-pwa-assets": "pwa-assets-generator",
     "test": "vitest run",
