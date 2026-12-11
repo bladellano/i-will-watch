@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { websiteJsonLd } from '@/seo/structured-data'
+import { personJsonLd, websiteJsonLd } from '@/seo/structured-data'
 
 describe('websiteJsonLd', () => {
   const serialized = JSON.stringify(websiteJsonLd())
@@ -16,5 +16,14 @@ describe('websiteJsonLd', () => {
     expect(serialized).not.toContain('SearchAction')
     expect(serialized).not.toContain('aggregateRating')
     expect(serialized).not.toContain('Review')
+  })
+})
+
+describe('personJsonLd', () => {
+  it('declara a pessoa responsável com perfil real em sameAs', () => {
+    const data = JSON.parse(JSON.stringify(personJsonLd()))
+    expect(data['@type']).toBe('Person')
+    expect(data.name).toBe('Caio Silva')
+    expect(data.sameAs).toEqual(['https://www.instagram.com/_caiodellano_/'])
   })
 })

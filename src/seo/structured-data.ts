@@ -12,3 +12,14 @@ export function websiteJsonLd(): Record<string, unknown> {
     inLanguage: 'pt-BR',
   }
 }
+
+/** Pessoa responsável pelo projeto, para a página Sobre (SEO-701). sameAs só com o perfil pessoal verificado. */
+export function personJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Caio Silva',
+    url: `${SITE_ORIGIN}/sobre`,
+    sameAs: ['https://www.instagram.com/_caiodellano_/'],
+  }
+}

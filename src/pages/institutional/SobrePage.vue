@@ -2,8 +2,12 @@
 import { useHead } from '@unhead/vue'
 import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
 import { publicHead } from '@/seo/public-meta'
+import { personJsonLd } from '@/seo/structured-data'
 
-useHead(publicHead('about'))
+useHead({
+  ...publicHead('about'),
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(personJsonLd()) }],
+})
 </script>
 
 <template>
