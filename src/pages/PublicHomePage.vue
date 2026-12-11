@@ -41,7 +41,7 @@ onMounted(async () => {
     <main class="mx-auto max-w-3xl px-5 pb-16">
       <section class="pt-10 pb-12">
         <h1 class="text-3xl font-bold leading-tight sm:text-4xl">
-          Registre filmes e séries em segundos, a partir de uma captura de tela
+          Watchltr: registre filmes e séries em segundos, a partir de uma captura de tela
         </h1>
         <p class="mt-5 text-lg text-slate-300">
           O Watchltr é um gerenciador pessoal de filmes e séries. Você encontra uma indicação em uma rede social,
