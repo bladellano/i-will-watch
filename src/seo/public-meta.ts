@@ -34,6 +34,16 @@ export const publicPages = {
     title: 'Termos de uso · Watchltr',
     description: 'Regras de uso do Watchltr: conta, identificação por IA, estado beta, dados de catálogo do TMDB e alterações.',
   },
+  faq: {
+    path: '/perguntas-frequentes',
+    title: 'Perguntas frequentes · Watchltr',
+    description: 'Respostas sobre captura de tela, identificação por IA, listas, compartilhamento, capas do TMDB e exclusão de conta no Watchltr.',
+  },
+  guides: {
+    path: '/guias',
+    title: 'Guias para organizar filmes e séries · Watchltr',
+    description: 'Guias do Watchltr para transformar indicações de filmes e séries em listas organizadas, com data de publicação.',
+  },
 } as const
 
 export type PublicPageKey = keyof typeof publicPages

@@ -1,0 +1,55 @@
+<script setup lang="ts">
+import { useHead } from '@unhead/vue'
+import { RouterLink } from 'vue-router'
+import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
+import { publicHead } from '@/seo/public-meta'
+
+useHead(publicHead('guides'))
+
+/**
+ * Guias publicados. Cada guia novo entra aqui, com o caminho, o título, a descrição e a data
+ * de publicação (AAAA-MM-DD). A lista é ordenada pela data mais recente.
+ */
+interface Guide {
+  path: string
+  title: string
+  description: string
+  publishedAt: string
+}
+
+const guides: Guide[] = []
+
+const sorted = [...guides].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+
+function formatDate(iso: string): string {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
+}
+</script>
+
+<template>
+  <PublicPageLayout>
+    <h1 class="text-3xl font-bold leading-tight">Guias para organizar filmes e séries</h1>
+    <p class="text-slate-300">
+      Os guias explicam como transformar indicações em listas úteis, com exemplos do dia a dia. Cada guia tem data de
+      publicação para você saber se o conteúdo está atualizado.
+    </p>
+
+    <p v-if="sorted.length === 0" class="rounded-lg border border-slate-800 p-5 text-slate-300">
+      Ainda não há guias publicados. Enquanto isso, veja as
+      <RouterLink :to="{ name: 'faq' }" class="font-medium text-indigo-300 underline hover:text-indigo-200">
+        perguntas frequentes
+      </RouterLink>
+      sobre como o Watchltr funciona.
+    </p>
+
+    <ul v-else class="space-y-5">
+      <li v-for="guide in sorted" :key="guide.path" class="space-y-1 border-t border-slate-800 pt-5">
+        <RouterLink :to="guide.path" class="text-xl font-semibold text-indigo-300 hover:text-indigo-200">
+          {{ guide.title }}
+        </RouterLink>
+        <p class="text-slate-300">{{ guide.description }}</p>
+        <p class="text-sm text-slate-400">Publicado em {{ formatDate(guide.publishedAt) }}</p>
+      </li>
+    </ul>
+  </PublicPageLayout>
+</template>

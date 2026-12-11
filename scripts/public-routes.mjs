@@ -13,4 +13,6 @@ export const PUBLIC_ROUTES = [
   { path: '/contato', lastmod: '2026-12-11' },
   { path: '/privacidade', lastmod: '2026-12-11' },
   { path: '/termos', lastmod: '2026-12-11' },
+  { path: '/perguntas-frequentes', lastmod: '2026-12-11' },
+  { path: '/guias', lastmod: '2026-12-11' },
 ]

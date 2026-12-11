@@ -18,6 +18,9 @@ export const routes: RouteRecordRaw[] = [
   { path: '/privacidade', name: 'privacy', component: () => import('@/pages/institutional/PrivacidadePage.vue'), meta: { seoManaged: true } },
   { path: '/termos', name: 'terms', component: () => import('@/pages/institutional/TermosPage.vue'), meta: { seoManaged: true } },
 
+  { path: '/perguntas-frequentes', name: 'faq', component: () => import('@/pages/institutional/PerguntasFrequentesPage.vue'), meta: { seoManaged: true } },
+  { path: '/guias', name: 'guides', component: () => import('@/pages/institutional/GuiasPage.vue'), meta: { seoManaged: true } },
+
   // Camada privada, sob /app.
   { path: '/app', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },
   { path: '/app/adicionar', name: 'add-media', component: () => import('@/pages/AddMediaPage.vue'), meta: { requiresAuth: true } },
