@@ -45,7 +45,8 @@ const router = createRouter({
     { path: '/listas/:listaId', redirect: toApp },
     { path: '/listas/:listaId/obras/:vinculoId', redirect: toApp },
 
-    { path: '/:pathMatch(.*)*', redirect: '/' },
+    // Caminho inexistente: página 404 (não redireciona para a home).
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/pages/NotFoundPage.vue') },
   ],
 })
 
@@ -76,6 +77,7 @@ const titles: Record<string, string> = {
   profile: 'Meu perfil',
   login: 'Entrar',
   register: 'Criar conta',
+  'not-found': 'Página não encontrada',
 }
 
 router.afterEach((to) => {
