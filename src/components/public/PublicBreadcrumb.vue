@@ -1,22 +1,36 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { useHead } from '@unhead/vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { breadcrumbJsonLd } from '@/seo/structured-data'
 
 /**
  * Migalhas visíveis das páginas públicas (SEO-407). O último item é a página atual, sem link.
- * A marcação estruturada (BreadcrumbList) vem depois, em SEO-702.
+ * O BreadcrumbList (SEO-702) é gerado dos mesmos itens, então o marcado e o visível não divergem.
  */
 export interface Crumb {
   label: string
   name?: string
 }
 
-defineProps<{ items: Crumb[] }>()
+const props = defineProps<{ items: Crumb[] }>()
+
+const route = useRoute()
+const router = useRouter()
+
+const entries = props.items.map((item) => ({
+  name: item.label,
+  path: item.name ? router.resolve({ name: item.name }).path : route.path,
+}))
+
+useHead({
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbJsonLd(entries)) }],
+})
 </script>
 
 <template>
   <nav aria-label="Migalhas de pão" class="text-sm text-slate-400">
     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <li v-for="(item, index) in items" :key="index" class="flex items-center gap-2">
+      <li v-for="(item, index) in props.items" :key="index" class="flex items-center gap-2">
         <span v-if="index > 0" aria-hidden="true">›</span>
         <RouterLink
           v-if="item.name"
