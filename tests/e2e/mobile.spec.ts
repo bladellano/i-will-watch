@@ -7,7 +7,7 @@ test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true
 test('mobile: ao escolher um resultado, o botão de adicionar fica visível', async ({ page }) => {
   requireTestUser()
   await login(page)
-  await page.goto('/adicionar')
+  await page.goto('/app/adicionar')
   await page.getByRole('searchbox', { name: 'Título' }).fill('Matrix')
   await page.getByRole('button', { name: 'Buscar' }).click()
   const results = page.getByRole('region', { name: 'Resultados da busca' }).getByRole('button')
