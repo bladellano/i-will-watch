@@ -36,7 +36,7 @@ onMounted(async () => {
         <RouterLink
           v-if="signupEnabled"
           :to="{ name: 'register', query: { origem: '/' } }"
-          class="rounded-lg bg-indigo-500 px-3 py-1.5 font-medium text-white hover:bg-indigo-400"
+          class="rounded-lg bg-indigo-600 px-3 py-1.5 font-medium text-white hover:bg-indigo-700"
         >
           Criar conta
         </RouterLink>
@@ -62,7 +62,7 @@ onMounted(async () => {
           <RouterLink
             v-if="signupEnabled"
             :to="{ name: 'register', query: { origem: '/' } }"
-            class="rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white hover:bg-indigo-400"
+            class="rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
           >
             Criar conta
           </RouterLink>
@@ -193,7 +193,7 @@ onMounted(async () => {
           <RouterLink
             v-if="signupEnabled"
             :to="{ name: 'register', query: { origem: '/' } }"
-            class="rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white hover:bg-indigo-400"
+            class="rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
           >
             Criar conta
           </RouterLink>

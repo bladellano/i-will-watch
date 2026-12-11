@@ -15,7 +15,7 @@ const to = computed(() => ({ name: 'register', query: { origem: route.path } }))
   <RouterLink
     v-if="signupEnabled"
     :to="to"
-    class="rounded-lg bg-indigo-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-400"
+    class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
   >
     Criar conta
   </RouterLink>

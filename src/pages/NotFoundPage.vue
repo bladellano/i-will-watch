@@ -25,7 +25,7 @@ onUnmounted(() => {
     <p class="mt-3 max-w-md text-slate-400">O endereço que você abriu não existe ou foi movido.</p>
     <RouterLink
       :to="{ name: 'landing' }"
-      class="mt-8 rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white hover:bg-indigo-400"
+      class="mt-8 rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
     >
       Voltar para o início
     </RouterLink>
