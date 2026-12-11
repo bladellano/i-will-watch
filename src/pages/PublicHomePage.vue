@@ -32,7 +32,7 @@ onMounted(async () => {
     <header class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
       <span class="text-lg font-semibold tracking-tight">Watchltr</span>
       <nav class="flex items-center gap-4 text-sm">
-        <RouterLink :to="{ name: 'login' }" class="text-slate-300 hover:text-white">Entrar</RouterLink>
+        <RouterLink :to="{ name: 'login' }" class="inline-flex min-h-[24px] items-center text-slate-300 hover:text-white">Entrar</RouterLink>
         <RouterLink
           v-if="signupEnabled"
           :to="{ name: 'register', query: { origem: '/' } }"

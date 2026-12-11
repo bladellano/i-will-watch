@@ -35,7 +35,7 @@ useHead({
         <RouterLink
           v-if="item.name"
           :to="{ name: item.name }"
-          class="text-indigo-300 hover:text-indigo-200"
+          class="inline-flex min-h-[24px] items-center text-indigo-300 hover:text-indigo-200"
         >
           {{ item.label }}
         </RouterLink>
