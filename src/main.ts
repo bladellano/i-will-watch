@@ -1,14 +1,15 @@
 import './assets/main.css'
 
-import { createApp } from 'vue'
+import { ViteSSG } from 'vite-ssg'
 import { createPinia } from 'pinia'
 
 import App from './App.vue'
-import router from './router'
+import { routes } from './router/routes'
+import { installRouterGuards } from './router/guards'
 
-const app = createApp(App)
-
-app.use(createPinia())
-app.use(router)
-
-app.mount('#app')
+// Pré-renderiza as páginas públicas no build (SEO-206). Em produção e no navegador
+// o comportamento é o mesmo de antes: o app é hidratado sobre o HTML gerado.
+export const createApp = ViteSSG(App, { routes }, ({ app, router }) => {
+  app.use(createPinia())
+  installRouterGuards(router)
+})
