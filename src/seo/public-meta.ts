@@ -14,6 +14,26 @@ export const publicPages = {
     description:
       'Transforme um print de filme ou série em registro organizado em segundos. Crie listas para assistir depois, com notas e onde assistir.',
   },
+  about: {
+    path: '/sobre',
+    title: 'Sobre o Watchltr · projeto em beta',
+    description: 'Conheça o Watchltr, o projeto por trás do app para registrar filmes e séries por captura de tela, e o estado do beta.',
+  },
+  contact: {
+    path: '/contato',
+    title: 'Contato · Watchltr',
+    description: 'Fale com o Watchltr para dúvidas, sugestões ou relatos de erro. O canal oficial é o perfil no Instagram.',
+  },
+  privacy: {
+    path: '/privacidade',
+    title: 'Política de privacidade · Watchltr',
+    description: 'Quais dados o Watchltr trata, para que servem, quais serviços externos recebem dados e como exercer seus direitos.',
+  },
+  terms: {
+    path: '/termos',
+    title: 'Termos de uso · Watchltr',
+    description: 'Regras de uso do Watchltr: conta, identificação por IA, estado beta, dados de catálogo do TMDB e alterações.',
+  },
 } as const
 
 export type PublicPageKey = keyof typeof publicPages

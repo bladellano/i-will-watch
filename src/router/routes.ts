@@ -12,6 +12,12 @@ export const routes: RouteRecordRaw[] = [
   // Camada pública (indexável): home com proposta de valor.
   { path: '/', name: 'landing', component: () => import('@/pages/PublicHomePage.vue'), meta: { seoManaged: true } },
 
+  // Páginas institucionais (SEO-602), públicas e indexáveis.
+  { path: '/sobre', name: 'about', component: () => import('@/pages/institutional/SobrePage.vue'), meta: { seoManaged: true } },
+  { path: '/contato', name: 'contact', component: () => import('@/pages/institutional/ContatoPage.vue'), meta: { seoManaged: true } },
+  { path: '/privacidade', name: 'privacy', component: () => import('@/pages/institutional/PrivacidadePage.vue'), meta: { seoManaged: true } },
+  { path: '/termos', name: 'terms', component: () => import('@/pages/institutional/TermosPage.vue'), meta: { seoManaged: true } },
+
   // Camada privada, sob /app.
   { path: '/app', name: 'home', component: () => import('@/pages/HomePage.vue'), meta: { requiresAuth: true } },
   { path: '/app/adicionar', name: 'add-media', component: () => import('@/pages/AddMediaPage.vue'), meta: { requiresAuth: true } },
