@@ -13,6 +13,7 @@ const REQUIRED = {
   Person: ['name', 'url'],
   BreadcrumbList: ['itemListElement'],
   WebApplication: ['name', 'url', 'applicationCategory', 'operatingSystem'],
+  BlogPosting: ['headline', 'datePublished', 'dateModified', 'author', 'publisher', 'url'],
 }
 // Declarações proibidas enquanto não houver avaliações reais nem busca pública (SEO-703, SEO-701).
 const FORBIDDEN = ['aggregateRating', 'review', 'potentialAction', 'SearchAction']
