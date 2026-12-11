@@ -1,8 +1,6 @@
 import { createRouter, createWebHistory, type RouteLocationGeneric } from 'vue-router'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
-
-/** Cadastro público: oculto por padrão. A barreira real é o Supabase (Allow new users to sign up). */
-export const signupEnabled = import.meta.env.VITE_SIGNUP_ENABLED === 'true'
+import { signupEnabled } from '@/config/signup'
 
 /** Redireciona um caminho antigo para o mesmo caminho dentro de /app, preservando parâmetros e query. */
 const toApp = (to: RouteLocationGeneric) => ({ path: `/app${to.path}`, query: to.query })
