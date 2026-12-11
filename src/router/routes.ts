@@ -19,6 +19,8 @@ export const routes: RouteRecordRaw[] = [
   { path: '/termos', name: 'terms', component: () => import('@/pages/institutional/TermosPage.vue'), meta: { seoManaged: true } },
 
   { path: '/perguntas-frequentes', name: 'faq', component: () => import('@/pages/institutional/PerguntasFrequentesPage.vue'), meta: { seoManaged: true } },
+  { path: '/funcionalidades', name: 'features', component: () => import('@/pages/features/FuncionalidadesPage.vue'), meta: { seoManaged: true } },
+  { path: '/funcionalidades/captura-por-print', name: 'feature-captura-print', component: () => import('@/pages/features/CapturaPorPrintPage.vue'), meta: { seoManaged: true } },
   { path: '/guias', name: 'guides', component: () => import('@/pages/institutional/GuiasPage.vue'), meta: { seoManaged: true } },
   { path: '/guias/o-que-e-watchlist', name: 'guide-watchlist', component: () => import('@/pages/guides/GuiaWatchlistPage.vue'), meta: { seoManaged: true } },
   { path: '/guias/como-criar-lista-de-filmes-para-assistir', name: 'guide-criar-lista', component: () => import('@/pages/guides/GuiaCriarListaPage.vue'), meta: { seoManaged: true } },
