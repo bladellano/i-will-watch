@@ -31,6 +31,16 @@ for (const { path } of PUBLIC_ROUTES) {
   }
 }
 
+// O robots.txt não pode bloquear essas áreas: o Google precisa ler o noindex (SEO-205).
+const robots = readFileSync('public/robots.txt', 'utf8')
+const blocked = [...robots.matchAll(/^Disallow:\s*(\S*)/gm)].map((m) => m[1])
+for (const source of NOINDEX_SOURCES) {
+  const path = source.replace('(.*)', '')
+  if (blocked.some((rule) => rule && (path.startsWith(rule) || rule.startsWith(path)))) {
+    failures.push(`robots.txt bloqueia ${path}; o noindex de ${source} deixa de ser lido`)
+  }
+}
+
 const notFound = readFileSync('public/404.html', 'utf8')
 if (!/<meta name="robots" content="noindex"/.test(notFound)) failures.push('public/404.html sem meta robots noindex')
 
