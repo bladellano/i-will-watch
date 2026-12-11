@@ -9,4 +9,8 @@ export const SITE_ORIGIN = 'https://watchltr.top'
 
 export const PUBLIC_ROUTES = [
   { path: '/', lastmod: '2026-12-11' },
+  { path: '/sobre', lastmod: '2026-12-11' },
+  { path: '/contato', lastmod: '2026-12-11' },
+  { path: '/privacidade', lastmod: '2026-12-11' },
+  { path: '/termos', lastmod: '2026-12-11' },
 ]
