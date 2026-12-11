@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import AuthForm from '@/modules/auth/components/AuthForm.vue'
 import GoogleSignInButton from '@/modules/auth/components/GoogleSignInButton.vue'
 import { signUp, signInWithGoogle, type Credentials } from '@/modules/auth/services/auth.service'
+import { sanitizeOrigem } from '@/seo/signup-origin'
 
 const router = useRouter()
+const route = useRoute()
 const loading = ref(false)
 const error = ref('')
 const needsConfirmation = ref(false)
@@ -27,7 +29,7 @@ async function onSubmit(credentials: Credentials & { name?: string }) {
   loading.value = true
   error.value = ''
   try {
-    const signedIn = await signUp(credentials)
+    const signedIn = await signUp({ ...credentials, origem: sanitizeOrigem(route.query.origem) })
     if (signedIn) await router.push({ name: 'home' })
     else needsConfirmation.value = true
   } catch (e) {
