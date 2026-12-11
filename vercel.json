@@ -1,8 +1,71 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "redirects": [
+    {
+      "source": "/login",
+      "destination": "/entrar",
+      "permanent": true
+    },
+    {
+      "source": "/cadastro",
+      "destination": "/criar-conta",
+      "permanent": true
+    },
+    {
+      "source": "/adicionar",
+      "destination": "/app/adicionar",
+      "permanent": true
+    },
+    {
+      "source": "/perfil",
+      "destination": "/app/perfil",
+      "permanent": true
+    },
+    {
+      "source": "/capturar",
+      "destination": "/app/capturar",
+      "permanent": true
+    },
+    {
+      "source": "/capturas/:id",
+      "destination": "/app/capturas/:id",
+      "permanent": true
+    },
+    {
+      "source": "/listas/:listaId",
+      "destination": "/app/listas/:listaId",
+      "permanent": true
+    },
+    {
+      "source": "/listas/:listaId/obras/:vinculoId",
+      "destination": "/app/listas/:listaId/obras/:vinculoId",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }
