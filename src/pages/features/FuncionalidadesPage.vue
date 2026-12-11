@@ -2,6 +2,8 @@
 import { useHead } from '@unhead/vue'
 import { RouterLink } from 'vue-router'
 import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
+import PublicBreadcrumb from '@/components/public/PublicBreadcrumb.vue'
+import RelatedPages from '@/components/public/RelatedPages.vue'
 import CtaRegistro from '@/components/public/CtaRegistro.vue'
 import { publicHead } from '@/seo/public-meta'
 
@@ -12,10 +14,7 @@ useHead(publicHead('features'))
   <PublicPageLayout>
     <article class="space-y-8">
       <header class="space-y-3">
-        <p class="text-sm text-slate-400">
-          <RouterLink :to="{ name: 'landing' }" class="text-indigo-300 hover:text-indigo-200">Início</RouterLink>
-          · Funcionalidades
-        </p>
+        <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Funcionalidades' }]" />
         <h1 class="text-3xl font-bold leading-tight">Funcionalidades do Watchltr para organizar filmes e séries</h1>
         <p class="text-slate-300">
           O Watchltr junta em um só lugar as indicações que chegam por prints, nomes e links, e as transforma em uma lista
@@ -91,6 +90,7 @@ useHead(publicHead('features'))
         </p>
         <CtaRegistro />
       </section>
+      <RelatedPages />
     </article>
   </PublicPageLayout>
 </template>

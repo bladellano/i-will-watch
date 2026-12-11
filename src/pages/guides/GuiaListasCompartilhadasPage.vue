@@ -2,6 +2,8 @@
 import { useHead } from '@unhead/vue'
 import { RouterLink } from 'vue-router'
 import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
+import PublicBreadcrumb from '@/components/public/PublicBreadcrumb.vue'
+import RelatedPages from '@/components/public/RelatedPages.vue'
 import { publicHead } from '@/seo/public-meta'
 
 useHead(publicHead('guideListasCompartilhadas'))
@@ -11,10 +13,8 @@ useHead(publicHead('guideListasCompartilhadas'))
   <PublicPageLayout>
     <article class="space-y-8">
       <header class="space-y-3">
-        <p class="text-sm text-slate-400">
-          <RouterLink :to="{ name: 'guides' }" class="text-indigo-300 hover:text-indigo-200">Guias</RouterLink>
-          · Publicado em 11 de dezembro de 2026
-        </p>
+        <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Como organizar filmes e séries com amigos: listas compartilhadas e privacidade' }]" />
+        <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
         <h1 class="text-3xl font-bold leading-tight">Como organizar filmes e séries com amigos: listas compartilhadas e privacidade</h1>
         <p class="text-slate-300">
           Muitas indicações de filmes e séries nascem em grupo: um amigo recomenda, a família sugere algo para o fim de semana,
@@ -172,6 +172,7 @@ useHead(publicHead('guideListasCompartilhadas'))
           mostra o passo a passo.
         </p>
       </section>
+      <RelatedPages />
     </article>
   </PublicPageLayout>
 </template>

@@ -2,6 +2,8 @@
 import { useHead } from '@unhead/vue'
 import { RouterLink } from 'vue-router'
 import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
+import PublicBreadcrumb from '@/components/public/PublicBreadcrumb.vue'
+import RelatedPages from '@/components/public/RelatedPages.vue'
 import { publicHead } from '@/seo/public-meta'
 
 useHead(publicHead('guideListaSeries'))
@@ -11,10 +13,8 @@ useHead(publicHead('guideListaSeries'))
   <PublicPageLayout>
     <article class="space-y-8">
       <header class="space-y-3">
-        <p class="text-sm text-slate-400">
-          <RouterLink :to="{ name: 'guides' }" class="text-indigo-300 hover:text-indigo-200">Guias</RouterLink>
-          · Publicado em 11 de dezembro de 2026
-        </p>
+        <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Lista de séries para assistir: como acompanhar temporadas sem se perder' }]" />
+        <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
         <h1 class="text-3xl font-bold leading-tight">Lista de séries para assistir: como acompanhar temporadas sem se perder</h1>
         <p class="text-slate-300">
           Uma série pede mais do que um filme. São temporadas, episódios e, às vezes, anos de espera entre uma e outra. Uma
@@ -203,6 +203,7 @@ useHead(publicHead('guideListaSeries'))
           </li>
         </ul>
       </section>
+      <RelatedPages />
     </article>
   </PublicPageLayout>
 </template>

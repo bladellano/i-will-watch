@@ -2,6 +2,8 @@
 import { useHead } from '@unhead/vue'
 import { RouterLink } from 'vue-router'
 import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
+import PublicBreadcrumb from '@/components/public/PublicBreadcrumb.vue'
+import RelatedPages from '@/components/public/RelatedPages.vue'
 import { publicHead } from '@/seo/public-meta'
 
 useHead(publicHead('guideAcompanharSeries'))
@@ -11,10 +13,8 @@ useHead(publicHead('guideAcompanharSeries'))
   <PublicPageLayout>
     <article class="space-y-8">
       <header class="space-y-3">
-        <p class="text-sm text-slate-400">
-          <RouterLink :to="{ name: 'guides' }" class="text-indigo-300 hover:text-indigo-200">Guias</RouterLink>
-          · Publicado em 11 de dezembro de 2026
-        </p>
+        <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Como acompanhar séries em andamento: temporadas, episódios e status' }]" />
+        <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
         <h1 class="text-3xl font-bold leading-tight">Como acompanhar séries em andamento: temporadas, episódios e status</h1>
         <p class="text-slate-300">
           Começar uma série é fácil. Difícil é saber, semanas depois, onde você parou, o que falta ver e se ainda vale a pena
@@ -210,6 +210,7 @@ useHead(publicHead('guideAcompanharSeries'))
           </li>
         </ul>
       </section>
+      <RelatedPages />
     </article>
   </PublicPageLayout>
 </template>

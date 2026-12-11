@@ -2,6 +2,8 @@
 import { useHead } from '@unhead/vue'
 import { RouterLink } from 'vue-router'
 import PublicPageLayout from '@/components/public/PublicPageLayout.vue'
+import PublicBreadcrumb from '@/components/public/PublicBreadcrumb.vue'
+import RelatedPages from '@/components/public/RelatedPages.vue'
 import CtaRegistro from '@/components/public/CtaRegistro.vue'
 import { publicHead } from '@/seo/public-meta'
 
@@ -12,12 +14,7 @@ useHead(publicHead('featureCapturaPrint'))
   <PublicPageLayout>
     <article class="space-y-8">
       <header class="space-y-3">
-        <p class="text-sm text-slate-400">
-          <RouterLink :to="{ name: 'landing' }" class="text-indigo-300 hover:text-indigo-200">Início</RouterLink>
-          ·
-          <RouterLink :to="{ name: 'features' }" class="text-indigo-300 hover:text-indigo-200">Funcionalidades</RouterLink>
-          · Captura por print
-        </p>
+        <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Funcionalidades', name: 'features' }, { label: 'Captura por print' }]" />
         <h1 class="text-3xl font-bold leading-tight">Captura por print: transforme uma indicação em registro em três passos</h1>
         <p class="text-slate-300">
           Recebeu uma indicação de filme ou série em uma conversa ou em uma rede social? Envie um print para o Watchltr. O app
@@ -88,6 +85,7 @@ useHead(publicHead('featureCapturaPrint'))
         </p>
         <CtaRegistro />
       </section>
+      <RelatedPages />
     </article>
   </PublicPageLayout>
 </template>
