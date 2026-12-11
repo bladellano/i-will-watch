@@ -7,7 +7,7 @@ import GoogleSignInButton from '@/modules/auth/components/GoogleSignInButton.vue
 import { signIn, signInWithGoogle, type Credentials } from '@/modules/auth/services/auth.service'
 import { safeRedirect } from '@/modules/auth/utils/redirect'
 import loginBackground from '@/assets/images/login-background.webp'
-import { signupEnabled } from '@/router'
+import { signupEnabled } from '@/config/signup'
 
 const router = useRouter()
 const route = useRoute()

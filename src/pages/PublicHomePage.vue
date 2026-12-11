@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { signupEnabled } from '@/router'
+import { signupEnabled } from '@/config/signup'
 </script>
 
 <template>
