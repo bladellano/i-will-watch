@@ -23,8 +23,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.ico', 'favicon.svg', 'apple-touch-icon-180x180.png'],
       manifest: {
-        name: 'Minha lista de filmes e séries',
-        short_name: 'Minha lista',
+        name: 'Watchltr',
+        short_name: 'Watchltr',
         description: 'Capture indicações e organize seus filmes e séries.',
         lang: 'pt-BR',
         start_url: '/',
