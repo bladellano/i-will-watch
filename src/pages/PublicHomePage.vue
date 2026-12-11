@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
+import { useHead } from '@unhead/vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { signupEnabled } from '@/config/signup'
+import { publicHead } from '@/seo/public-meta'
 
 const router = useRouter()
+
+useHead(publicHead('landing'))
 
 // Visitante autenticado vai para a área logada. A verificação acontece só no
 // navegador e por import dinâmico, para a página pública não carregar o

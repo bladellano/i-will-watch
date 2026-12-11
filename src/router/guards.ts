@@ -1,7 +1,6 @@
 import type { Router } from 'vue-router'
 
 const titles: Record<string, string> = {
-  landing: 'Organize filmes e séries',
   home: 'Suas listas',
   'add-media': 'Adicionar filme ou série',
   list: 'Lista',
@@ -36,6 +35,8 @@ export function installRouterGuards(router: Router): void {
   })
 
   router.afterEach((to) => {
+    // Páginas públicas definem o título pelo head pré-renderizado (SEO-501).
+    if (to.meta.seoManaged) return
     // No build de pré-renderização não há document; o título é gravado no HTML gerado.
     if (typeof document === 'undefined') return
     const page = titles[String(to.name)]
