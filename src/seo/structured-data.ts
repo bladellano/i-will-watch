@@ -21,7 +21,21 @@ export function personJsonLd(): Record<string, unknown> {
     '@type': 'Person',
     name: 'Caio Silva',
     url: `${SITE_ORIGIN}/sobre`,
-    sameAs: ['https://www.instagram.com/_caiodellano_/'],
+    sameAs: ['https://www.instagram.com/_caiodellano_/', 'https://cdnssystems.com.br/'],
+  }
+}
+
+/**
+ * Organização do Watchltr (SEO-701). Sem sameAs: a marca ainda não tem perfil próprio; os perfis
+ * do autor ficam no bloco Person.
+ */
+export function organizationJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: `${SITE_ORIGIN}/`,
+    logo: `${SITE_ORIGIN}/pwa-512x512.png`,
   }
 }
 
@@ -67,7 +81,7 @@ export function blogPostingJsonLd(key: Extract<PublicPageKey, `guide${string}`>)
     inLanguage: 'pt-BR',
     ...GUIDE_DATES,
     author: { '@type': 'Person', name: 'Caio Silva', url: `${SITE_ORIGIN}/sobre` },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/`, logo: `${SITE_ORIGIN}/pwa-512x512.png` },
   }
 }
 

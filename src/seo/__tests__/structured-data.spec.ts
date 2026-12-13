@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { personJsonLd, websiteJsonLd } from '@/seo/structured-data'
+import { organizationJsonLd, personJsonLd, websiteJsonLd } from '@/seo/structured-data'
 
 describe('websiteJsonLd', () => {
   const serialized = JSON.stringify(websiteJsonLd())
@@ -24,6 +24,17 @@ describe('personJsonLd', () => {
     const data = JSON.parse(JSON.stringify(personJsonLd()))
     expect(data['@type']).toBe('Person')
     expect(data.name).toBe('Caio Silva')
-    expect(data.sameAs).toEqual(['https://www.instagram.com/_caiodellano_/'])
+    expect(data.sameAs).toEqual(['https://www.instagram.com/_caiodellano_/', 'https://cdnssystems.com.br/'])
+  })
+})
+
+describe('organizationJsonLd', () => {
+  it('declara a organização com nome, URL e logo, sem sameAs', () => {
+    const data = JSON.parse(JSON.stringify(organizationJsonLd()))
+    expect(data['@type']).toBe('Organization')
+    expect(data.name).toBe('Watchltr')
+    expect(data.url).toBe('https://watchltr.top/')
+    expect(data.logo).toBe('https://watchltr.top/pwa-512x512.png')
+    expect(data).not.toHaveProperty('sameAs')
   })
 })

@@ -11,6 +11,7 @@ const DIST = process.argv[2] ?? 'dist'
 const REQUIRED = {
   WebSite: ['name', 'url', 'inLanguage'],
   Person: ['name', 'url'],
+  Organization: ['name', 'url', 'logo'],
   BreadcrumbList: ['itemListElement'],
   WebApplication: ['name', 'url', 'applicationCategory', 'operatingSystem'],
   BlogPosting: ['headline', 'datePublished', 'dateModified', 'author', 'publisher', 'url'],

@@ -5,14 +5,17 @@ import { RouterLink, useRouter } from 'vue-router'
 import PublicHeader from '@/components/public/PublicHeader.vue'
 import { signupEnabled } from '@/config/signup'
 import { publicHead } from '@/seo/public-meta'
-import { websiteJsonLd } from '@/seo/structured-data'
+import { organizationJsonLd, websiteJsonLd } from '@/seo/structured-data'
 import PublicFooter from '@/components/public/PublicFooter.vue'
 
 const router = useRouter()
 
 useHead({
   ...publicHead('landing'),
-  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(websiteJsonLd()) }],
+  script: [
+    { type: 'application/ld+json', innerHTML: JSON.stringify(websiteJsonLd()) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(organizationJsonLd()) },
+  ],
 })
 
 // Visitante autenticado vai para a área logada. A verificação acontece só no
