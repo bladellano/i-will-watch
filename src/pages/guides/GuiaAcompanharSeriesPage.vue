@@ -15,7 +15,7 @@ useHead(guideHead('guideAcompanharSeries'))
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Como acompanhar séries em andamento: temporadas, episódios e status' }]" />
         <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
-        <h1 class="text-3xl font-bold leading-tight">Como acompanhar séries em andamento: temporadas, episódios e status</h1>
+        <h1 class="text-3xl font-bold leading-tight">Como acompanhar séries em andamento no Watchltr: temporadas, episódios e status</h1>
         <p class="text-slate-300">
           Começar uma série é fácil. Difícil é saber, semanas depois, onde você parou, o que falta ver e se ainda vale a pena
           continuar. Este guia mostra como acompanhar séries em andamento de forma leve, com um status claro e uma observação

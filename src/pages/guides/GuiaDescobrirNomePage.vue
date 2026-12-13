@@ -15,7 +15,7 @@ useHead(guideHead('guideDescobrirNome'))
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Como descobrir o nome de um filme ou série pela cena' }]" />
         <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
-        <h1 class="text-3xl font-bold leading-tight">Como descobrir o nome de um filme ou série pela cena</h1>
+        <h1 class="text-3xl font-bold leading-tight">Como descobrir o nome de um filme ou série pela cena, com o Watchltr</h1>
         <p class="text-slate-300">
           Você viu uma cena que não sai da cabeça, ou recebeu um trecho de vídeo sem título, e quer saber de que filme ou série
           ela é. Este guia reúne os caminhos que costumam funcionar, do mais direto ao mais trabalhoso, e mostra como guardar o

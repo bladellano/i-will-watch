@@ -8,7 +8,7 @@ useHead(publicHead('privacy'))
 
 <template>
   <PublicPageLayout>
-    <h1 class="text-3xl font-bold leading-tight">Política de privacidade</h1>
+    <h1 class="text-3xl font-bold leading-tight">Política de privacidade do Watchltr</h1>
     <p class="text-sm text-slate-400">Última atualização: 11 de dezembro de 2026.</p>
 
     <section class="space-y-3">

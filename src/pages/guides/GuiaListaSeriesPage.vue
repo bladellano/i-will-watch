@@ -15,7 +15,7 @@ useHead(guideHead('guideListaSeries'))
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Lista de séries para assistir: como acompanhar temporadas sem se perder' }]" />
         <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
-        <h1 class="text-3xl font-bold leading-tight">Lista de séries para assistir: como acompanhar temporadas sem se perder</h1>
+        <h1 class="text-3xl font-bold leading-tight">Lista de séries para assistir no Watchltr: como acompanhar temporadas sem se perder</h1>
         <p class="text-slate-300">
           Uma série pede mais do que um filme. São temporadas, episódios e, às vezes, anos de espera entre uma e outra. Uma
           lista de séries bem feita diz o que está para começar, o que está em andamento e o que já foi concluído. Este guia

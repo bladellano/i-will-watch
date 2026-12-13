@@ -15,7 +15,7 @@ useHead(publicHead('featureCapturaPrint'))
     <article class="space-y-8">
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Funcionalidades', name: 'features' }, { label: 'Captura por print' }]" />
-        <h1 class="text-3xl font-bold leading-tight">Captura por print: transforme uma indicação em registro em três passos</h1>
+        <h1 class="text-3xl font-bold leading-tight">Captura por print no Watchltr: transforme uma indicação em registro em três passos</h1>
         <p class="text-slate-300">
           Recebeu uma indicação de filme ou série em uma conversa ou em uma rede social? Envie um print para o Watchltr. O app
           identifica os títulos possíveis e você escolhe o que salvar, sem digitar nada.

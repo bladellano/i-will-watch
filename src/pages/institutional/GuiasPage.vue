@@ -89,7 +89,7 @@ function formatDate(iso: string): string {
 
 <template>
   <PublicPageLayout>
-    <h1 class="text-3xl font-bold leading-tight">Guias para organizar filmes e séries</h1>
+    <h1 class="text-3xl font-bold leading-tight">Guias do Watchltr para organizar filmes e séries</h1>
     <p class="text-slate-300">
       Os guias explicam como transformar indicações em listas úteis, com exemplos do dia a dia. Cada guia tem data de
       publicação para você saber se o conteúdo está atualizado.

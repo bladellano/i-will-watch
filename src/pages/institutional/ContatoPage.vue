@@ -8,7 +8,7 @@ useHead(publicHead('contact'))
 
 <template>
   <PublicPageLayout>
-    <h1 class="text-3xl font-bold leading-tight">Contato</h1>
+    <h1 class="text-3xl font-bold leading-tight">Contato do Watchltr</h1>
 
     <section class="space-y-3">
       <p class="text-slate-300">

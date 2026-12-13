@@ -15,7 +15,7 @@ useHead(guideHead('guideRegistrarPrint'))
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Como registrar um filme ou série a partir de um print' }]" />
         <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
-        <h1 class="text-3xl font-bold leading-tight">Como registrar um filme ou série a partir de um print</h1>
+        <h1 class="text-3xl font-bold leading-tight">Como registrar um filme ou série a partir de um print no Watchltr</h1>
         <p class="text-slate-300">
           Um print de conversa, de um post ou de uma tela de streaming contém a indicação que você quer guardar. O problema é
           transformar essa imagem em um registro organizado sem perder tempo. Este guia mostra como fazer isso no Watchltr em

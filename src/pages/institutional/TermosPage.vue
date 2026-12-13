@@ -8,7 +8,7 @@ useHead(publicHead('terms'))
 
 <template>
   <PublicPageLayout>
-    <h1 class="text-3xl font-bold leading-tight">Termos de uso</h1>
+    <h1 class="text-3xl font-bold leading-tight">Termos de uso do Watchltr</h1>
     <p class="text-sm text-slate-400">Última atualização: 11 de dezembro de 2026.</p>
 
     <section class="space-y-3">

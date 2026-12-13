@@ -15,7 +15,7 @@ useHead(guideHead('guideCriarLista'))
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Como criar uma lista de filmes para assistir' }]" />
         <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
-        <h1 class="text-3xl font-bold leading-tight">Como criar uma lista de filmes para assistir</h1>
+        <h1 class="text-3xl font-bold leading-tight">Como criar uma lista de filmes para assistir no Watchltr</h1>
         <p class="text-slate-300">
           Uma lista de filmes para assistir só funciona quando é fácil de ler e de usar. Se ela mistura tudo, com títulos sem
           nome, sem critério e sem status, você passa mais tempo procurando do que assistindo. Este guia mostra como criar uma

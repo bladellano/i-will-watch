@@ -15,7 +15,7 @@ useHead(guideHead('guideWatchlist'))
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'O que é uma watchlist e como montar a sua' }]" />
         <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
-        <h1 class="text-3xl font-bold leading-tight">O que é uma watchlist e como montar a sua</h1>
+        <h1 class="text-3xl font-bold leading-tight">O que é uma watchlist e como montar a sua no Watchltr</h1>
         <p class="text-slate-300">
           Uma watchlist é a lista de filmes e séries que você quer assistir mais tarde. Parece simples, mas faz diferença:
           ela transforma uma indicação solta em uma decisão que você pode tomar quando tiver tempo. Este guia explica o

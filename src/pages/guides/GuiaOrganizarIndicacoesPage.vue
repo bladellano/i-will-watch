@@ -15,7 +15,7 @@ useHead(guideHead('guideOrganizarIndicacoes'))
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'Como organizar indicações de filmes e séries' }]" />
         <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
-        <h1 class="text-3xl font-bold leading-tight">Como organizar indicações de filmes e séries</h1>
+        <h1 class="text-3xl font-bold leading-tight">Como organizar indicações de filmes e séries no Watchltr</h1>
         <p class="text-slate-300">
           Indicações chegam de todo lado: uma mensagem no grupo da família, um print de um amigo, um trecho de podcast, uma
           recomendação de crítico. Sem um método, cada uma vira um pequeno problema. Este guia mostra um fluxo de quatro

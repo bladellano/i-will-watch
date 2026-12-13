@@ -15,7 +15,7 @@ useHead(publicHead('whyWatchlist'))
     <article class="space-y-8">
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Por que usar uma watchlist' }]" />
-        <h1 class="text-3xl font-bold leading-tight">Por que usar uma watchlist para filmes e séries</h1>
+        <h1 class="text-3xl font-bold leading-tight">Por que usar uma watchlist para filmes e séries no Watchltr</h1>
         <p class="text-slate-300">
           Uma watchlist é uma lista do que você quer assistir depois. Ela existe para que as boas indicações não se percam
           e para que a escolha do próximo título seja mais rápida. Veja os motivos mais comuns para usar uma.

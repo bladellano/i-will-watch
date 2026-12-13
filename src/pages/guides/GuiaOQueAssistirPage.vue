@@ -15,7 +15,7 @@ useHead(guideHead('guideOQueAssistir'))
       <header class="space-y-3">
         <PublicBreadcrumb :items="[{ label: 'Início', name: 'landing' }, { label: 'Guias', name: 'guides' }, { label: 'O que assistir hoje: como escolher um filme ou série sem perder tempo' }]" />
         <p class="text-sm text-slate-400">Publicado em 11 de dezembro de 2026</p>
-        <h1 class="text-3xl font-bold leading-tight">O que assistir hoje: como escolher um filme ou série sem perder tempo</h1>
+        <h1 class="text-3xl font-bold leading-tight">O que assistir hoje no Watchltr: como escolher um filme ou série sem perder tempo</h1>
         <p class="text-slate-300">
           Quem nunca passou vinte minutos rolando o catálogo sem escolher nada? A sensação é conhecida, e a pesquisa sobre
           escolhas ajuda a explicá-la. Este guia mostra por que decidir o que assistir cansa, o que os estudos dizem sobre isso

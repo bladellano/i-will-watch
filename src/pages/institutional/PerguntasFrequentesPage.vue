@@ -69,7 +69,7 @@ const questions = [
 
 <template>
   <PublicPageLayout>
-    <h1 class="text-3xl font-bold leading-tight">Perguntas frequentes</h1>
+    <h1 class="text-3xl font-bold leading-tight">Perguntas frequentes sobre o Watchltr</h1>
     <p class="text-slate-300">Respostas curtas sobre o funcionamento do Watchltr. Para outras dúvidas, use a página de contato.</p>
 
     <section class="space-y-6 pt-2">
