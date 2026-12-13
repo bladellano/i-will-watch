@@ -7,6 +7,10 @@ import type { ReactiveHead } from '@unhead/vue'
 export const SITE_ORIGIN = 'https://watchltr.top'
 export const SITE_NAME = 'Watchltr'
 
+/** Imagem de partilha (1200×630) usada no WhatsApp, Instagram e Facebook (SEO-504). */
+export const SHARE_IMAGE_URL = `${SITE_ORIGIN}/og-image.png`
+export const SHARE_IMAGE_ALT = 'Watchltr: registre filmes e séries por captura de tela'
+
 export const publicPages = {
   landing: {
     path: '/',
@@ -134,7 +138,12 @@ export function publicHead(key: PublicPageKey): ReactiveHead {
       { property: 'og:title', content: page.title },
       { property: 'og:description', content: page.description },
       { property: 'og:url', content: url },
-      { name: 'twitter:card', content: 'summary' },
+      { property: 'og:image', content: SHARE_IMAGE_URL },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: SHARE_IMAGE_ALT },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:image', content: SHARE_IMAGE_URL },
     ],
   }
 }
