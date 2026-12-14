@@ -4,6 +4,7 @@ import { useHead } from '@unhead/vue'
 import { RouterLink, useRouter } from 'vue-router'
 import PublicHeader from '@/components/public/PublicHeader.vue'
 import { signupEnabled } from '@/config/signup'
+import { mayHaveSession } from '@/modules/auth/utils/may-have-session'
 import { publicHead } from '@/seo/public-meta'
 import { organizationJsonLd, websiteJsonLd } from '@/seo/structured-data'
 import PublicFooter from '@/components/public/PublicFooter.vue'
@@ -22,6 +23,9 @@ useHead({
 // navegador e por import dinâmico, para a página pública não carregar o
 // Supabase na pré-renderização (SEO-802 e SEO-206).
 onMounted(async () => {
+  // Visitante anônimo não baixa o Supabase: só verifica se há sessão salva
+  // ou retorno de login na URL.
+  if (!mayHaveSession(() => window.localStorage, window.location)) return
   const { useAuthStore } = await import('@/modules/auth/stores/auth.store')
   const auth = useAuthStore()
   await auth.init()
