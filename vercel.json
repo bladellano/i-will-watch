@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "redirects": [
     {
       "source": "/login",
@@ -44,6 +43,86 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/como-funciona",
+      "destination": "/como-funciona.html"
+    },
+    {
+      "source": "/contato",
+      "destination": "/contato.html"
+    },
+    {
+      "source": "/funcionalidades",
+      "destination": "/funcionalidades.html"
+    },
+    {
+      "source": "/funcionalidades/captura-por-print",
+      "destination": "/funcionalidades/captura-por-print.html"
+    },
+    {
+      "source": "/guias",
+      "destination": "/guias.html"
+    },
+    {
+      "source": "/guias/como-acompanhar-series-em-andamento",
+      "destination": "/guias/como-acompanhar-series-em-andamento.html"
+    },
+    {
+      "source": "/guias/como-criar-lista-de-filmes-para-assistir",
+      "destination": "/guias/como-criar-lista-de-filmes-para-assistir.html"
+    },
+    {
+      "source": "/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena",
+      "destination": "/guias/como-descobrir-nome-de-filme-ou-serie-pela-cena.html"
+    },
+    {
+      "source": "/guias/como-organizar-filmes-e-series-com-amigos",
+      "destination": "/guias/como-organizar-filmes-e-series-com-amigos.html"
+    },
+    {
+      "source": "/guias/como-organizar-indicacoes-de-filmes-e-series",
+      "destination": "/guias/como-organizar-indicacoes-de-filmes-e-series.html"
+    },
+    {
+      "source": "/guias/como-registrar-filme-ou-serie-a-partir-de-print",
+      "destination": "/guias/como-registrar-filme-ou-serie-a-partir-de-print.html"
+    },
+    {
+      "source": "/guias/lista-de-series-para-assistir-como-acompanhar-temporadas",
+      "destination": "/guias/lista-de-series-para-assistir-como-acompanhar-temporadas.html"
+    },
+    {
+      "source": "/guias/o-que-assistir-hoje-como-escolher",
+      "destination": "/guias/o-que-assistir-hoje-como-escolher.html"
+    },
+    {
+      "source": "/guias/o-que-e-watchlist",
+      "destination": "/guias/o-que-e-watchlist.html"
+    },
+    {
+      "source": "/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series",
+      "destination": "/guias/watchltr-e-letterboxd-qual-usar-para-organizar-filmes-e-series.html"
+    },
+    {
+      "source": "/perguntas-frequentes",
+      "destination": "/perguntas-frequentes.html"
+    },
+    {
+      "source": "/por-que-usar-uma-watchlist",
+      "destination": "/por-que-usar-uma-watchlist.html"
+    },
+    {
+      "source": "/privacidade",
+      "destination": "/privacidade.html"
+    },
+    {
+      "source": "/sobre",
+      "destination": "/sobre.html"
+    },
+    {
+      "source": "/termos",
+      "destination": "/termos.html"
+    },
     {
       "source": "/app",
       "destination": "/index.html"
