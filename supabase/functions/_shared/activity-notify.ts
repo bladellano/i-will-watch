@@ -1,4 +1,5 @@
 // Funções puras (sem imports) do aviso de atividade da comunidade: testáveis fora do Deno.
+import { posterSrc } from './email-templates.ts'
 import { clip, escapeHtml, oneLine } from './notify.ts'
 
 export interface ActivityEvent {
@@ -6,6 +7,8 @@ export interface ActivityEvent {
   actor_id: string
   actor_name: string
   title: string
+  /** Caminho da capa no TMDB; só em avisos de obra. */
+  poster_path: string | null
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -22,6 +25,7 @@ export function parseActivityEvent(body: unknown): ActivityEvent | null {
     actor_id: raw.actor_id,
     actor_name: clip(oneLine(name), 80),
     title: clip(oneLine(raw.title), 200),
+    poster_path: typeof raw.poster_path === 'string' && posterSrc(raw.poster_path) ? raw.poster_path : null,
   }
 }
 
@@ -43,11 +47,17 @@ export function buildActivityEmail(
     'Você recebe este aviso porque tem uma conta no app Minha lista de filmes e séries. Você pode desligar esses avisos no seu perfil.'
 
   const text = [hello, '', `${action}.`, closing, ...(appUrl ? ['', `Acesse: ${appUrl}`] : []), '', footer].join('\n')
+  // Com capa, ela é o link para o app (no lugar do botão); sem capa, o botão continua.
+  const cover = event.kind === 'item' ? posterSrc(event.poster_path) : null
+  const coverHtml = cover
+    ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(`Capa de ${event.title}`)}" width="140" style="display:block;border:0;border-radius:8px">`
+    : ''
   const html = [
     `<p>${escapeHtml(hello)}</p>`,
     `<p><strong>${escapeHtml(action)}</strong>.</p>`,
+    ...(coverHtml ? [`<p>${appUrl ? `<a href="${escapeHtml(appUrl)}">${coverHtml}</a>` : coverHtml}</p>`] : []),
     `<p>${escapeHtml(closing)}</p>`,
-    ...(appUrl ? [`<p><a href="${escapeHtml(appUrl)}">Abrir o app</a></p>`] : []),
+    ...(appUrl && !coverHtml ? [`<p><a href="${escapeHtml(appUrl)}">Abrir o app</a></p>`] : []),
     `<p style="color:#666;font-size:12px">${escapeHtml(footer)}</p>`,
   ].join('\n')
 

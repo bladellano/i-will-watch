@@ -22,4 +22,19 @@ describe('aviso de atividade da comunidade', () => {
     const item = parseActivityEvent({ kind: 'item', actor_id: ID, actor_name: '', title: 'Dark' })!
     expect(buildActivityEmail(item, null, null).subject).toBe('Um membro adicionou "Dark" ao app')
   })
+
+  it('mostra a capa clicável no aviso de obra, no lugar do botão', () => {
+    const item = parseActivityEvent({ kind: 'item', actor_id: ID, actor_name: 'Caio', title: 'Mr Inbetween', poster_path: '/abc.jpg' })!
+    const html = buildActivityEmail(item, null, 'https://app').html
+    expect(html).toContain('<a href="https://app"><img src="https://image.tmdb.org/t/p/w185/abc.jpg"')
+    expect(html).not.toContain('Abrir o app')
+  })
+
+  it('sem capa válida mantém o botão; lista nunca mostra capa', () => {
+    const bad = parseActivityEvent({ kind: 'item', actor_id: ID, title: 'X', poster_path: '/a/b.jpg' })!
+    expect(bad.poster_path).toBeNull()
+    expect(buildActivityEmail(bad, null, 'https://app').html).toContain('Abrir o app')
+    const list = parseActivityEvent({ kind: 'list', actor_id: ID, title: 'Natal', poster_path: '/abc.jpg' })!
+    expect(buildActivityEmail(list, null, 'https://app').html).not.toContain('<img')
+  })
 })
