@@ -6,6 +6,8 @@ import { OCCASIONS, type Occasion } from './seasonal.ts'
 export interface RecentItem {
   title: string
   mediaType: string
+  /** Caminho da capa no TMDB (media.poster_path). Sem ele, o item aparece só com texto. */
+  posterPath?: string | null
   memberName?: string
 }
 
@@ -121,6 +123,26 @@ const itemLabel = (item: RecentItem) => {
   return item.memberName ? `${base} (adicionada por ${item.memberName})` : base
 }
 
+const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w185'
+
+/** URL da capa no TMDB; só aceita caminhos simples (ex.: /abc123.jpg) para não montar URLs arbitrárias. */
+export function posterSrc(path: string | null | undefined): string | null {
+  return path && /^\/[A-Za-z0-9._-]+$/.test(path) ? `${TMDB_IMAGE_BASE_URL}${path}` : null
+}
+
+/** Linha do e-mail: capa (clicável, leva ao app) ao lado do título. Sem capa, só o texto. */
+function itemRowHtml(item: RecentItem, index: number, link: string | null): string {
+  const label = escapeHtml(`${index + 1}. ${itemLabel(item)}`)
+  const src = posterSrc(item.posterPath)
+  const cover = src
+    ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(`Capa de ${cleanName(item.title) ?? 'obra'}`)}" width="92" style="display:block;border:0;border-radius:6px">`
+    : ''
+  const coverCell = cover
+    ? `<td style="padding-right:12px;vertical-align:top">${link ? `<a href="${escapeHtml(link)}">${cover}</a>` : cover}</td>`
+    : ''
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr>${coverCell}<td style="vertical-align:middle;font-size:15px">${label}</td></tr></table>`
+}
+
 interface ListCopy {
   subject: string
   intro: string
@@ -133,6 +155,7 @@ function buildListEmail(recipient: Recipient, options: BuildOptions, copy: ListC
   // Quem escolhe os itens (e a quantidade) é o chamador: aqui só se formata a lista.
   const items = recipient.recentItems ?? []
   const link = options.appUrl
+  const hasCover = items.some((item) => posterSrc(item.posterPath))
 
   const text = [
     hello,
@@ -150,11 +173,10 @@ function buildListEmail(recipient: Recipient, options: BuildOptions, copy: ListC
   const html = [
     `<p>${escapeHtml(hello)}</p>`,
     ...copy.intro.split('\n\n').map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`),
-    '<ol>',
-    ...items.map((item) => `<li>${escapeHtml(itemLabel(item))}</li>`),
-    '</ol>',
+    ...items.map((item, index) => itemRowHtml(item, index, link)),
     `<p>${escapeHtml(copy.closing)}</p>`,
-    ...(link ? [`<p><a href="${escapeHtml(link)}">Abrir o app</a></p>`] : []),
+    // A capa já leva ao app; o botão só aparece quando nenhuma obra tem capa.
+    ...(link && !hasCover ? [`<p><a href="${escapeHtml(link)}">Abrir o app</a></p>`] : []),
     `<p style="color:#666;font-size:12px">${escapeHtml(footer)}</p>`,
   ].join('\n')
 

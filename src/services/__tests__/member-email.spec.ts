@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { MAX_RECIPIENTS_PER_RUN, parseSendRequest, selectRecipients } from '../../../supabase/functions/_shared/email-audience'
-import { APP_GOALS, buildEmail, isEmailType } from '../../../supabase/functions/_shared/email-templates'
+import { APP_GOALS, buildEmail, isEmailType, posterSrc } from '../../../supabase/functions/_shared/email-templates'
 import { OCCASIONS } from '../../../supabase/functions/_shared/seasonal'
 
 const NOW = Date.parse('2026-11-15T00:00:00Z')
@@ -109,5 +109,41 @@ describe('e-mail sazonal', () => {
 
   it('falha sem ocasião', () => {
     expect(() => buildEmail('sazonal', { email: 'a@x.com', name: null, recentItems: items }, { appUrl: null })).toThrow()
+  })
+})
+
+describe('capa da obra no e-mail', () => {
+  const items = [
+    { title: 'Dark', mediaType: 'tv', posterPath: '/abc123.jpg' },
+    { title: 'Sem capa', mediaType: 'movie', posterPath: null },
+  ]
+  const email = buildEmail('ultimas_adicoes', { email: 'a@x.com', name: 'Ana', recentItems: items }, { appUrl: 'https://app.exemplo.com' })
+
+  it('mostra a capa do TMDB, clicável para o app, no lugar do botão', () => {
+    expect(email.html).toContain('<a href="https://app.exemplo.com"><img src="https://image.tmdb.org/t/p/w185/abc123.jpg"')
+    expect(email.html).toContain('alt="Capa de Dark"')
+    expect(email.html).not.toContain('Abrir o app')
+  })
+
+  it('obra sem capa aparece só com texto', () => {
+    expect(email.html).toContain('2. Filme: Sem capa')
+    expect(email.html.match(/<img /g)).toHaveLength(1)
+  })
+
+  it('mantém o botão quando nenhuma obra tem capa e a versão em texto continua com o link', () => {
+    const noCover = buildEmail('ultimas_adicoes', { email: 'a@x.com', name: null, recentItems: [items[1]] }, { appUrl: 'https://app.exemplo.com' })
+    expect(noCover.html).toContain('Abrir o app')
+    expect(email.text).toContain('Acesse: https://app.exemplo.com')
+  })
+
+  it('só aceita caminhos simples de capa', () => {
+    expect(posterSrc('/abc.jpg')).toBe('https://image.tmdb.org/t/p/w185/abc.jpg')
+    for (const bad of [null, undefined, '', 'abc.jpg', '/a/b.jpg', '/x.jpg"onerror="1', 'https://evil.com/x.jpg']) expect(posterSrc(bad)).toBeNull()
+  })
+
+  it('sem APP_URL a capa aparece sem link', () => {
+    const noLink = buildEmail('ultimas_adicoes', { email: 'a@x.com', name: null, recentItems: [items[0]] }, { appUrl: null })
+    expect(noLink.html).toContain('<img ')
+    expect(noLink.html).not.toContain('href=')
   })
 })

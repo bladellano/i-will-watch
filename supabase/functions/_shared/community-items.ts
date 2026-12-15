@@ -14,7 +14,7 @@ interface SharedRow {
   media_id: string
   added_at: string
   lists: { user_id: string } | null
-  media: { title: string; media_type: string } | null
+  media: { title: string; media_type: string; poster_path: string | null } | null
 }
 
 const firstName = (name: string | null | undefined) => (name ?? '').trim().split(' ')[0] || null
@@ -32,7 +32,7 @@ export async function fetchSharedAdditions(admin: SupabaseClient): Promise<Share
 
   const { data, error } = await admin
     .from('list_media')
-    .select('media_id, added_at, media:media!inner(title, media_type), lists!inner(user_id)')
+    .select('media_id, added_at, media:media!inner(title, media_type, poster_path), lists!inner(user_id)')
     .in('lists.user_id', sharerIds)
     .order('added_at', { ascending: false })
     .limit(SCAN_LIMIT)
@@ -46,6 +46,7 @@ export async function fetchSharedAdditions(admin: SupabaseClient): Promise<Share
       item: {
         title: row.media!.title,
         mediaType: row.media!.media_type,
+        posterPath: row.media!.poster_path,
         memberName: names.get(row.lists!.user_id) ?? 'Um membro',
       },
     }))

@@ -87,7 +87,7 @@ async function withRecipientData(type: EmailType, recipients: Recipient[]): Prom
         ? pickSharedItemsFor(additions, recipient.id, SEASONAL_ITEMS_LIMIT)
         : pickSharedItemsFor(additions, recipient.id)
       // No sazonal o foco é a sugestão: sem o nome de quem adicionou.
-      const recentItems = seasonal ? picked.map(({ title, mediaType }) => ({ title, mediaType })) : picked
+      const recentItems = seasonal ? picked.map(({ memberName: _memberName, ...item }) => item) : picked
       return recentItems.length > 0 ? [{ ...recipient, recentItems }] : []
     })
   }
