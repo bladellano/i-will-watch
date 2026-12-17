@@ -6,7 +6,7 @@ import PublicHeader from '@/components/public/PublicHeader.vue'
 import { signupEnabled } from '@/config/signup'
 import { mayHaveSession } from '@/modules/auth/utils/may-have-session'
 import { publicHead } from '@/seo/public-meta'
-import { organizationJsonLd, websiteJsonLd } from '@/seo/structured-data'
+import { organizationJsonLd, webApplicationJsonLd, websiteJsonLd } from '@/seo/structured-data'
 import PublicFooter from '@/components/public/PublicFooter.vue'
 
 const router = useRouter()
@@ -16,6 +16,7 @@ useHead({
   script: [
     { type: 'application/ld+json', innerHTML: JSON.stringify(websiteJsonLd()) },
     { type: 'application/ld+json', innerHTML: JSON.stringify(organizationJsonLd()) },
+    { type: 'application/ld+json', innerHTML: JSON.stringify(webApplicationJsonLd()) },
   ],
 })
 

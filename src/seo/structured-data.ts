@@ -14,6 +14,24 @@ export function websiteJsonLd(): Record<string, unknown> {
   }
 }
 
+/**
+ * Aplicação web (SEO-703). Só declara o que existe: plano gratuito (price 0) e sistemas em que o app
+ * roda como PWA. Sem aggregateRating nem review, porque não há avaliações reais verificáveis.
+ */
+export function webApplicationJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: SITE_NAME,
+    url: `${SITE_ORIGIN}/`,
+    description: 'Registre filmes e séries por captura de tela e organize suas listas para assistir depois.',
+    applicationCategory: 'EntertainmentApplication',
+    operatingSystem: 'Web, Android, iOS',
+    inLanguage: 'pt-BR',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+  }
+}
+
 /** Pessoa responsável pelo projeto, para a página Sobre (SEO-701). sameAs só com o perfil pessoal verificado. */
 export function personJsonLd(): Record<string, unknown> {
   return {

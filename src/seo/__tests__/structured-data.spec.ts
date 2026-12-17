@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { organizationJsonLd, personJsonLd, websiteJsonLd } from '@/seo/structured-data'
+import { organizationJsonLd, personJsonLd, webApplicationJsonLd, websiteJsonLd } from '@/seo/structured-data'
 
 describe('websiteJsonLd', () => {
   const serialized = JSON.stringify(websiteJsonLd())
@@ -36,5 +36,24 @@ describe('organizationJsonLd', () => {
     expect(data.url).toBe('https://watchltr.top/')
     expect(data.logo).toBe('https://watchltr.top/pwa-512x512.png')
     expect(data).not.toHaveProperty('sameAs')
+  })
+})
+
+describe('webApplicationJsonLd', () => {
+  const serialized = JSON.stringify(webApplicationJsonLd())
+
+  it('declara a aplicação gratuita com os campos obrigatórios', () => {
+    const data = JSON.parse(serialized)
+    expect(data['@type']).toBe('WebApplication')
+    expect(data.name).toBe('Watchltr')
+    expect(data.applicationCategory).toBe('EntertainmentApplication')
+    expect(data.operatingSystem).toBe('Web, Android, iOS')
+    expect(data.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'BRL' })
+  })
+
+  it('não declara avaliações nem busca pública', () => {
+    expect(serialized).not.toContain('aggregateRating')
+    expect(serialized).not.toContain('review')
+    expect(serialized).not.toContain('SearchAction')
   })
 })
