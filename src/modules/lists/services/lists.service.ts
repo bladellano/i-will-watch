@@ -1,6 +1,7 @@
 import { requestError } from '@/services/network'
 import { supabase } from '@/services/supabase/client'
 import type { ListDetails, ListSummary, UserList } from '../types'
+import { track } from '@/modules/analytics/analytics.service'
 
 interface RawListRow {
   id: string
@@ -65,6 +66,7 @@ function cleanInput(input: ListInput) {
 export async function createList(input: ListInput): Promise<void> {
   const { error } = await supabase.from('lists').insert(cleanInput(input))
   if (error) throw requestError('Não foi possível criar a lista.')
+  track('list_create')
 }
 
 export async function updateList(id: string, input: ListInput): Promise<void> {

@@ -2,6 +2,7 @@ import { requestError } from '@/services/network'
 import { supabase } from '@/services/supabase/client'
 import { invokeFunction } from '@/services/supabase/functions'
 import { ALLOWED_IMAGE_TYPES, MAX_IMAGE_BYTES, type Capture } from '../types'
+import { track } from '@/modules/analytics/analytics.service'
 
 const BUCKET = 'captures'
 const CAPTURE_SELECT =
@@ -66,6 +67,7 @@ export async function createCapture(input: NewCapture): Promise<string> {
     if (imagePath) await supabase.storage.from(BUCKET).remove([imagePath])
     throw requestError('Não foi possível salvar a captura. Tente novamente.')
   }
+  track('capture_submit')
   return id
 }
 

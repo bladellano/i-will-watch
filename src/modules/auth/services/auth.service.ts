@@ -1,5 +1,6 @@
 import { requestError } from '@/services/network'
 import { supabase } from '@/services/supabase/client'
+import { track } from '@/modules/analytics/analytics.service'
 
 export interface Credentials {
   email: string
@@ -40,6 +41,7 @@ export async function signUp({
     options: { data: Object.keys(metadata).length > 0 ? metadata : undefined },
   })
   if (error) throw toFriendlyError(error)
+  track('sign_up')
   return data.session !== null
 }
 

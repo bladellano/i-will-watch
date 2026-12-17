@@ -2,6 +2,7 @@ import { requestError } from '@/services/network'
 import { supabase } from '@/services/supabase/client'
 import { invokeFunction } from '@/services/supabase/functions'
 import type { AddMediaResponse, MediaType, TmdbSearchResponse, WatchStatus } from '../types'
+import { track } from '@/modules/analytics/analytics.service'
 
 const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p'
 
@@ -31,7 +32,7 @@ export interface AddMediaInput {
 }
 
 export async function addMedia(input: AddMediaInput): Promise<AddMediaResponse> {
-  return invokeFunction<AddMediaResponse>(
+  const response = await invokeFunction<AddMediaResponse>(
     'add-media',
     {
       tmdb_id: input.tmdbId,
@@ -42,6 +43,9 @@ export async function addMedia(input: AddMediaInput): Promise<AddMediaResponse> 
     },
     'Não foi possível adicionar a obra. Tente novamente.',
   )
+  track('title_add')
+  if (input.captureId) track('capture_confirm')
+  return response
 }
 
 /** Dados de uma obra do catálogo para o modal de detalhes (o catálogo é legível por qualquer membro logado). */
