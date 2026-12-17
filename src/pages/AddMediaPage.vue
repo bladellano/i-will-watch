@@ -142,8 +142,8 @@ async function onConfirm(choice: { listId: string; status: WatchStatus }) {
       {{ feedback.text }}
     </p>
 
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
-      <section aria-label="Resultados da busca">
+    <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[repeat(2,minmax(0,1fr))]">
+      <section aria-label="Resultados da busca" class="min-w-0">
         <p v-if="searched && results.length === 0 && !searching" class="text-sm text-slate-400">
           Nenhum filme ou série encontrado para "{{ lastQuery }}".
         </p>
