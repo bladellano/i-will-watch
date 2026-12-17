@@ -9,7 +9,7 @@ useHead(publicHead('privacy'))
 <template>
   <PublicPageLayout>
     <h1 class="text-3xl font-bold leading-tight">Política de privacidade do Watchltr</h1>
-    <p class="text-sm text-slate-400">Última atualização: 11 de dezembro de 2026.</p>
+    <p class="text-sm text-slate-400">Última atualização: 17 de dezembro de 2026.</p>
 
     <section class="space-y-3">
       <h2 class="text-2xl font-semibold">Quem trata os seus dados</h2>
@@ -45,6 +45,7 @@ useHead(publicHead('privacy'))
       <ul class="list-disc space-y-2 pl-6 text-slate-300">
         <li>Supabase: banco de dados, autenticação e armazenamento das capturas.</li>
         <li>OpenAI: recebe a imagem e o texto enviados quando você pede a identificação por IA. Isso só acontece com a sua confirmação.</li>
+        <li>Google Analytics (GA4): mede o uso do site e do aplicativo. Só é ativado se você aceitar no aviso de cookies.</li>
         <li>TMDB: consultado para validar títulos e obter capas e informações de catálogo. Nenhum dado da sua conta é enviado ao TMDB.</li>
         <li>Watchmode: usado para mostrar onde assistir, quando essa consulta está disponível. Nenhum dado da sua conta é enviado.</li>
       </ul>
@@ -73,9 +74,19 @@ useHead(publicHead('privacy'))
       <h2 class="text-2xl font-semibold">Cookies e medição</h2>
       <p class="text-slate-300">
         O Watchltr usa armazenamento local do navegador para manter a sessão e permitir o funcionamento como aplicativo
-        instalado. Antes de qualquer ferramenta de medição de audiência ser ativada, esta política será atualizada e o consentimento
-        será pedido.
+        instalado.
       </p>
+      <p class="text-slate-300">
+        Usamos o Google Analytics 4, serviço de medição de audiência do Google, para entender como o Watchltr é usado e
+        melhorar o produto. A medição só é ativada se você aceitar no aviso de cookies exibido na primeira visita.
+      </p>
+      <ul class="list-disc space-y-2 pl-6 text-slate-300">
+        <li>Se você aceitar, o Google Analytics grava cookies e envia dados de navegação, como páginas visitadas, tipo de dispositivo e país aproximado, além de eventos de uso do app, como criação de lista e envio de captura.</li>
+        <li>Se você recusar, nenhum cookie de medição é gravado e nenhum evento é enviado.</li>
+        <li>Sua escolha fica salva no seu navegador, na chave watchltr:analytics-consent, e pode ser alterada limpando os dados do site.</li>
+        <li>O Google trata os dados conforme a sua própria política de privacidade.</li>
+        <li>Não enviamos ao Google o conteúdo das suas listas, obras, notas ou observações.</li>
+      </ul>
     </section>
   </PublicPageLayout>
 </template>
