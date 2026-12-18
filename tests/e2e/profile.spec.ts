@@ -27,7 +27,7 @@ test('cadastro exige o nome', async ({ page }) => {
   await page.goto('/criar-conta')
   await page.getByLabel('E-mail').fill('alguem@exemplo.com')
   await page.getByLabel('Senha').fill('123456')
-  const submit = page.getByRole('button', { name: 'Cadastrar' })
+  const submit = page.getByRole('button', { name: 'Cadastrar', exact: true })
   await expect(submit).toBeDisabled()
   await page.getByLabel('Nome').fill('Ana')
   await expect(submit).toBeEnabled()

@@ -50,7 +50,6 @@ async function onGoogle() {
   <AuthLayout :background-src="loginBackground">
     <h2 class="mb-4 text-lg font-medium">Entrar</h2>
     <GoogleSignInButton label="Continuar com Google" :loading="loading" class="mb-4" @click="onGoogle" />
-    <p v-if="error" role="alert" class="mb-4 text-sm text-red-400">{{ error }}</p>
     <div class="mb-4 flex items-center gap-3 text-xs text-slate-500" aria-hidden="true">
       <span class="h-px flex-1 bg-slate-800" />ou com e-mail<span class="h-px flex-1 bg-slate-800" />
     </div>
