@@ -1,5 +1,5 @@
 <template>
-  <footer class="text-center text-xs text-slate-500">
+  <footer class="text-center text-xs text-slate-400">
     <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
       <span>Desenvolvido por</span>
       <a
