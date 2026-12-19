@@ -55,15 +55,18 @@ useHead(publicHead('privacy'))
       <h2 class="text-2xl font-semibold">Por quanto tempo guardamos</h2>
       <p class="text-slate-300">
         A imagem de uma captura é apagada quando a captura é concluída ou descartada. Os demais dados ficam guardados
-        enquanto a conta existir, ou até você pedir a exclusão.
+        enquanto a conta existir, ou até você excluí-la. Em Meu perfil, a opção Excluir conta apaga de forma permanente a
+        sua conta, as suas listas, observações, curtidas e capturas. Só permanece o registro, sem identificação, de que
+        a IA foi usada (data, modelo e quantidade de tokens), necessário para controlar o custo do serviço.
       </p>
     </section>
 
     <section class="space-y-3">
       <h2 class="text-2xl font-semibold">Seus direitos</h2>
       <p class="text-slate-300">
-        Você pode pedir acesso, correção ou exclusão dos seus dados, e pode revogar o compartilhamento das suas listas no
-        perfil. Para pedidos que não sejam feitos pelo próprio aplicativo, use o contato indicado nesta página.
+        Você pode pedir acesso ou correção dos seus dados, excluir a sua conta diretamente em Meu perfil e revogar o
+        compartilhamento das suas listas no perfil. Para pedidos que não sejam feitos pelo próprio aplicativo, use o
+        contato indicado nesta página.
       </p>
       <p class="text-slate-300">
         Esta política foi escrita para atender à LGPD e ao RGPD.

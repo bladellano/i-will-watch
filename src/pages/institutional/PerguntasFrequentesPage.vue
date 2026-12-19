@@ -62,7 +62,7 @@ const questions = [
   {
     question: 'Como apago a minha conta?',
     answer:
-      'Envie o pedido pelo perfil @_caiodellano_ no Instagram, informando o e-mail da conta. Ainda não há exclusão de conta feita diretamente no aplicativo. Veja também a política de privacidade.',
+      'Entre na sua conta, abra Meu perfil e use Excluir conta. A exclusão é permanente e não pede confirmação por e-mail, então funciona mesmo que você já não tenha acesso ao e-mail cadastrado; quem entra com senha precisa informá-la. Se não conseguir entrar na conta, envie o pedido pelo perfil @_caiodellano_ no Instagram, informando o e-mail da conta. Veja também a política de privacidade.',
   },
 ]
 </script>

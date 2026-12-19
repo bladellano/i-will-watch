@@ -1,20 +1,34 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, onMounted, ref } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
 import AppLayout from '@/layouts/AppLayout.vue'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
+import { deleteAccount } from '@/modules/auth/services/account.service'
+import { hasPasswordLogin } from '@/modules/auth/utils/account'
+import DeleteAccountDialog from '@/modules/auth/components/DeleteAccountDialog.vue'
+import { useActivityStore } from '@/modules/activity/stores/activity.store'
+import { useRecentMembersStore } from '@/modules/members/stores/recent-members.store'
+import { useTimelineStore } from '@/modules/timeline/stores/timeline.store'
 import { useProfileStore } from '@/modules/profile/stores/profile.store'
 import { NAME_MAX_LENGTH } from '@/modules/profile/utils/name'
 
 const auth = useAuthStore()
 const profile = useProfileStore()
+const activity = useActivityStore()
+const recentMembers = useRecentMembersStore()
+const timeline = useTimelineStore()
+const router = useRouter()
 
 const name = ref('')
 const saving = ref(false)
 const feedback = ref<{ type: 'success' | 'error'; text: string } | null>(null)
 const sharingSaving = ref(false)
 const sharingFeedback = ref<{ type: 'success' | 'error'; text: string } | null>(null)
+const deleteOpen = ref(false)
+const deleting = ref(false)
+const deleteError = ref('')
+const needsPassword = computed(() => hasPasswordLogin(auth.user))
 
 onMounted(async () => {
   const id = auth.user?.id
@@ -42,6 +56,36 @@ async function onSubmit() {
   } finally {
     saving.value = false
   }
+}
+
+function openDelete() {
+  deleteError.value = ''
+  deleteOpen.value = true
+}
+
+function closeDelete() {
+  if (deleting.value) return
+  deleteOpen.value = false
+}
+
+async function onDeleteAccount(password: string | undefined) {
+  deleting.value = true
+  deleteError.value = ''
+  try {
+    await deleteAccount({ password })
+  } catch (e) {
+    deleteError.value = e instanceof Error ? e.message : 'Erro inesperado.'
+    deleting.value = false
+    return
+  }
+  // Mesma limpeza do "Sair": nada do membro excluído fica em memória.
+  profile.reset()
+  activity.reset()
+  recentMembers.reset()
+  timeline.reset()
+  deleting.value = false
+  deleteOpen.value = false
+  await router.push({ name: 'login' })
 }
 
 async function onToggleNotify(event: Event) {
@@ -212,5 +256,29 @@ async function onToggleSharing(event: Event) {
         {{ sharingFeedback.text }}
       </p>
     </section>
+
+    <section class="mt-10 max-w-md border-t border-slate-800 pt-6" aria-labelledby="delete-heading">
+      <h3 id="delete-heading" class="text-sm font-medium text-red-300">Excluir conta</h3>
+      <p class="mt-2 text-sm text-slate-400">
+        Apaga de forma permanente a sua conta e tudo o que está nela. Não é preciso acesso ao e-mail cadastrado, e não há
+        como desfazer.
+      </p>
+      <button
+        type="button"
+        class="mt-3 rounded-lg border border-red-500/60 px-4 py-2 text-sm font-medium text-red-300 hover:bg-red-500/10"
+        @click="openDelete"
+      >
+        Excluir minha conta
+      </button>
+    </section>
+
+    <DeleteAccountDialog
+      :open="deleteOpen"
+      :needs-password="needsPassword"
+      :busy="deleting"
+      :error="deleteError"
+      @confirm="onDeleteAccount"
+      @cancel="closeDelete"
+    />
   </AppLayout>
 </template>

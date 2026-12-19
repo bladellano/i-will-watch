@@ -6,7 +6,7 @@ O frontend é um site estático (Vue + Vite). O backend (Supabase e Edge Functio
 
 - [ ] `npm test` e `npm run test:rls` passando; `npm run test:e2e` passando.
 - [ ] Migrações aplicadas: `npx supabase db push`.
-- [ ] Edge Functions publicadas: `npx supabase functions deploy search-tmdb add-media identify-media`.
+- [ ] Edge Functions publicadas: `npx supabase functions deploy search-tmdb add-media identify-media delete-account`.
 - [ ] Secrets das funções configurados: `TMDB_API_TOKEN`, `OPENAI_API_KEY` (e opcionalmente `OPENAI_MODEL`). Confira com `npx supabase secrets list`.
 
 ## 2. Hospedagem recomendada: Vercel (plano gratuito)
@@ -154,6 +154,14 @@ Reaproveita o SMTP, o `APP_URL` e o `NOTIFY_WEBHOOK_SECRET` já configurados. S�
    select vault.create_secret('o-mesmo-segredo-da-secao-3-2', 'notify_activity_secret');
    ```
 Para desligar: apague os dois segredos do Vault. Diagnóstico: `select * from net._http_response order by created desc limit 5;`.
+
+### 3.6 Exclusão de conta pelo próprio membro
+
+Em **Meu perfil → Excluir conta** o membro apaga a conta sem e-mail de confirmação (útil quando o e-mail deixou de existir). A função `delete-account` valida o JWT, exige a frase `EXCLUIR` e, em contas com senha, a senha; depois apaga as imagens do bucket `captures` e faz o hard delete do usuário (o banco apaga o resto em cascata). Usa só a `SUPABASE_SERVICE_ROLE_KEY` que o Supabase já fornece, sem secrets novos.
+
+1. `npx supabase db push` (a migration `20261219090000` mantém o histórico de uso da IA, sem identificação, para o teto de custo não ser burlado) e `npx supabase functions deploy delete-account`.
+2. Teste com uma conta descartável: crie, exclua em Meu perfil e confirme que o login deixa de funcionar e que a pasta do usuário sumiu de Storage → `captures`.
+3. Limite conhecido: quem não consegue mais entrar (esqueceu a senha e não tem o e-mail, ou perdeu a conta Google) não chega à tela de perfil. Esses casos seguem pelo pedido no Instagram, ou por exclusão manual em Authentication → Users (apague antes os arquivos de `captures/<id-do-usuario>/`; o Supabase recusa excluir usuário dono de arquivos).
 
 ## 4. Verificação pós-publicação
 

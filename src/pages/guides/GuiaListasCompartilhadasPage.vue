@@ -144,8 +144,8 @@ useHead(guideHead('guideListasCompartilhadas'))
         <h2 class="text-2xl font-semibold">Fontes e limites</h2>
         <p class="text-slate-300">
           As regras de compartilhamento descritas aqui são as da versão atual do Watchltr, conforme a página de perguntas
-          frequentes e a política de privacidade. Para excluir a conta, a própria página de perguntas frequentes indica que o
-          pedido é feito pelo canal oficial no Instagram, porque ainda não há uma opção de exclusão dentro do app.
+          frequentes e a política de privacidade. Para excluir a conta, use a opção Excluir conta em Meu perfil, dentro do app;
+          a página de perguntas frequentes explica o passo a passo.
         </p>
         <ul class="list-disc space-y-2 pl-5 text-slate-300">
           <li>

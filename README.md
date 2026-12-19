@@ -89,7 +89,7 @@ npx supabase db push
 npx supabase functions deploy
 ```
 
-Depois, defina os secrets das funções (veja a seção Configuração).
+Isso inclui `delete-account` (exclusão de conta pelo perfil). Depois, defina os secrets das funções (veja a seção Configuração).
 
 ### 5. Supabase local (opcional)
 

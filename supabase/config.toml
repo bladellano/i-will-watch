@@ -464,3 +464,7 @@ verify_jwt = false
 [functions.notify-community-activity]
 # Chamada pelo banco (pg_net): autenticação por segredo compartilhado (x-webhook-secret).
 verify_jwt = false
+
+[functions.delete-account]
+# A identidade do usuario e validada dentro da funcao (authenticate); a exclusao exige a senha (contas com senha) e a frase de confirmacao.
+verify_jwt = false
